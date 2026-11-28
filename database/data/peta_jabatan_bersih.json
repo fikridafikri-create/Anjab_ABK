@@ -1,0 +1,1272 @@
+{
+    "summary": {
+        "sumber": "Peta Jabatan 1 AGUSTUS 2026.xlsx",
+        "total_jabatan": 254,
+        "per_kategori": {
+            "Struktural": 53,
+            "Fungsional": 111,
+            "Pelaksana": 90
+        },
+        "per_unit": {
+            "sekretariat": 85,
+            "binganis": 94,
+            "binadmin": 53,
+            "pratalak": 22
+        }
+    },
+    "divisions": {
+        "sekretariat": {
+            "kode": "sekretariat",
+            "nama": "Sekretariat Direktorat Jenderal Badan Peradilan Agama",
+            "pimpinan": "Sekretaris Direktorat Jenderal Badan Peradilan Agama",
+            "jabatan": [
+                {
+                    "nama": "Sekretaris Direktorat Jenderal Badan Peradilan Agama",
+                    "kategori": "Struktural"
+                }
+            ],
+            "units": [
+                {
+                    "nama": "Bagian Perencanaan dan Keuangan",
+                    "tipe": "bagian",
+                    "kepala": "Kepala Bagian Perencanaan dan Keuangan",
+                    "jabatan": [
+                        {
+                            "nama": "Kepala Bagian Perencanaan dan Keuangan",
+                            "kategori": "Struktural"
+                        },
+                        {
+                            "nama": "Analis Pengelolaan Keuangan APBN Ahli Muda",
+                            "kategori": "Fungsional"
+                        }
+                    ],
+                    "sub_units": [
+                        {
+                            "nama": "Sub Bagian Perencanaan Program dan Penyusunan Anggaran",
+                            "tipe": "subbagian",
+                            "kepala": "Kepala Sub Bagian Perencanaan Program dan Penyusunan Anggaran",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Sub Bagian Perencanaan Program dan Penyusunan Anggaran",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengelola Layanan Operasional",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        },
+                        {
+                            "nama": "Sub Bagian Anggaran dan Perbendaharaan",
+                            "tipe": "subbagian",
+                            "kepala": "Kepala Sub Bagian Anggaran dan Perbendaharaan",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Sub Bagian Anggaran dan Perbendaharaan",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Bendahara",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengelola Layanan Operasional",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        },
+                        {
+                            "nama": "Sub Bagian Akuntansi",
+                            "tipe": "subbagian",
+                            "kepala": "Kepala Sub Bagian Akuntansi",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Sub Bagian Akuntansi",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pranata Keuangan APBN Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "nama": "Bagian Kepegawaiaan",
+                    "tipe": "bagian",
+                    "kepala": "Kepala Bagian Kepegawaiaan",
+                    "jabatan": [
+                        {
+                            "nama": "Kepala Bagian Kepegawaiaan",
+                            "kategori": "Struktural"
+                        }
+                    ],
+                    "sub_units": [
+                        {
+                            "nama": "Sub Bagian Umum Kepegawaian",
+                            "tipe": "subbagian",
+                            "kepala": "Kepala Sub Bagian Umum Kepegawaian",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Sub Bagian Umum Kepegawaian",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengelola Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        },
+                        {
+                            "nama": "Sub Bagian Mutasi",
+                            "tipe": "subbagian",
+                            "kepala": "Kepala Sub Bagian Mutasi",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Sub Bagian Mutasi",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pranata Komputer Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        },
+                        {
+                            "nama": "Sub Bagian Pemberhentian dan Pensiun",
+                            "tipe": "subbagian",
+                            "kepala": "Kepala Sub Bagian Pemberhentian dan Pensiun",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Sub Bagian Pemberhentian dan Pensiun",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengelola Layanan Operasional",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "nama": "Bagian Organisasi dan Tata Laksana",
+                    "tipe": "bagian",
+                    "kepala": "Kepala Bagian Organisasi dan Tata Laksana",
+                    "jabatan": [
+                        {
+                            "nama": "Kepala Bagian Organisasi dan Tata Laksana",
+                            "kategori": "Struktural"
+                        }
+                    ],
+                    "sub_units": [
+                        {
+                            "nama": "Sub Bagian Kelembagaan dan Pelaporan",
+                            "tipe": "subbagian",
+                            "kepala": "Kepala Sub Bagian Kelembagaan dan Pelaporan",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Sub Bagian Kelembagaan dan Pelaporan",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Penelaah Teknis Kebijakan",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengelola Layanan Operasional",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        },
+                        {
+                            "nama": "Sub Bagian Ketatalaksanaan",
+                            "tipe": "subbagian",
+                            "kepala": "Kepala Sub Bagian Ketatalaksanaan",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Sub Bagian Ketatalaksanaan",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengolah Data dan Informasi",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        },
+                        {
+                            "nama": "Sub Bagian Dokumentasi dan Informasi",
+                            "tipe": "subbagian",
+                            "kepala": "Kepala Sub Bagian Dokumentasi dan Informasi",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Sub Bagian Dokumentasi dan Informasi",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pranata Komputer Ahli Muda",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Pengelola Layanan Operasional",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "nama": "Bagian Umum",
+                    "tipe": "bagian",
+                    "kepala": "Kepala Bagian Umum",
+                    "jabatan": [
+                        {
+                            "nama": "Kepala Bagian Umum",
+                            "kategori": "Struktural"
+                        }
+                    ],
+                    "sub_units": [
+                        {
+                            "nama": "Sub Bagian Tata Usaha",
+                            "tipe": "subbagian",
+                            "kepala": "Kepala Sub Bagian Tata Usaha",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Sub Bagian Tata Usaha",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Arsiparis Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Pengelola Layanan Operasional",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        },
+                        {
+                            "nama": "Sub Bagian Rumah Tangga",
+                            "tipe": "subbagian",
+                            "kepala": "Kepala Sub Bagian Rumah Tangga",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Sub Bagian Rumah Tangga",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengelola Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Operator Layanan Operasional",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        },
+                        {
+                            "nama": "Sub Bagian Perlengkapan",
+                            "tipe": "subbagian",
+                            "kepala": "Kepala Sub Bagian Perlengkapan",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Sub Bagian Perlengkapan",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengelola Pengadaan Barang/Jasa Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Operator Layanan Operasional",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "binganis": {
+            "kode": "binganis",
+            "nama": "Direktorat Pembinaan Tenaga Teknis Peradilan Agama",
+            "pimpinan": "Direktur Pembinaan Tenaga Teknis Peradilan Agama",
+            "jabatan": [
+                {
+                    "nama": "Direktur Pembinaan Tenaga Teknis Peradilan Agama",
+                    "kategori": "Struktural"
+                }
+            ],
+            "units": [
+                {
+                    "nama": "Sub Direktorat Mutasi Hakim",
+                    "tipe": "subdirektorat",
+                    "kepala": "Kepala Sub Direktorat Mutasi Hakim",
+                    "jabatan": [
+                        {
+                            "nama": "Kepala Sub Direktorat Mutasi Hakim",
+                            "kategori": "Struktural"
+                        },
+                        {
+                            "nama": "Analis SDM Aparatur Ahli Muda",
+                            "kategori": "Fungsional"
+                        },
+                        {
+                            "nama": "Analis Kebijakan Ahli Muda",
+                            "kategori": "Fungsional"
+                        },
+                        {
+                            "nama": "Pranata Komputer Ahli Muda",
+                            "kategori": "Fungsional"
+                        }
+                    ],
+                    "sub_units": [
+                        {
+                            "nama": "Seksi Mutasi I",
+                            "tipe": "seksi",
+                            "kepala": "Kepala Seksi Mutasi I",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Seksi Mutasi I",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Analis SDM Aparatur Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Pranata Komputer Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Analis Kebijakan Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengolah Data dan Informasi",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        },
+                        {
+                            "nama": "Seksi Mutasi II",
+                            "tipe": "seksi",
+                            "kepala": "Kepala Seksi Mutasi II",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Seksi Mutasi II",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Analis SDM Aparatur Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Pranata Komputer Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Analis Kebijakan Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengolah Data dan Informasi",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        },
+                        {
+                            "nama": "Seksi Tata Naskah",
+                            "tipe": "seksi",
+                            "kepala": "Kepala Seksi Tata Naskah",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Seksi Tata Naskah",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Analis SDM Aparatur Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Pranata Komputer Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Arsiparis Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Operator Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengolah Data dan Informasi",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "nama": "Sub Direktorat Mutasi Panitera dan Jurusita",
+                    "tipe": "subdirektorat",
+                    "kepala": "Kepala Sub Direktorat Mutasi Panitera dan Jurusita",
+                    "jabatan": [
+                        {
+                            "nama": "Kepala Sub Direktorat Mutasi Panitera dan Jurusita",
+                            "kategori": "Struktural"
+                        },
+                        {
+                            "nama": "Analis SDM Aparatur Ahli Muda",
+                            "kategori": "Fungsional"
+                        },
+                        {
+                            "nama": "Analis Kebijakan Ahli Muda",
+                            "kategori": "Fungsional"
+                        },
+                        {
+                            "nama": "Pranata Komputer Ahli Muda",
+                            "kategori": "Fungsional"
+                        }
+                    ],
+                    "sub_units": [
+                        {
+                            "nama": "Seksi Mutasi I",
+                            "tipe": "seksi",
+                            "kepala": "Kepala Seksi Mutasi I",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Seksi Mutasi I",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Analis SDM Aparatur Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Pranata Komputer Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Analis Kebijakan Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengolah Data dan Informasi",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        },
+                        {
+                            "nama": "Seksi Mutasi II",
+                            "tipe": "seksi",
+                            "kepala": "Kepala Seksi Mutasi II",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Seksi Mutasi II",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Analis SDM Aparatur Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Pranata Komputer Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Analis Kebijakan Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengolah Data dan Informasi",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        },
+                        {
+                            "nama": "Seksi Tata Naskah",
+                            "tipe": "seksi",
+                            "kepala": "Kepala Seksi Tata Naskah",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Seksi Tata Naskah",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Analis SDM Aparatur Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Pranata Komputer Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Arsiparis Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengolah Data dan Informasi",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "nama": "Sub Direktorat Pengembangan Tenaga Teknis Peradilan",
+                    "tipe": "subdirektorat",
+                    "kepala": "Kepala Sub Direktorat Pengembangan Tenaga Teknis Peradilan",
+                    "jabatan": [
+                        {
+                            "nama": "Kepala Sub Direktorat Pengembangan Tenaga Teknis Peradilan",
+                            "kategori": "Struktural"
+                        },
+                        {
+                            "nama": "Analis SDM Aparatur Ahli Muda",
+                            "kategori": "Fungsional"
+                        },
+                        {
+                            "nama": "Analis Kebijakan Ahli Muda",
+                            "kategori": "Fungsional"
+                        },
+                        {
+                            "nama": "Analis Pengembangan Kompetensi ASN Ahli Muda",
+                            "kategori": "Fungsional"
+                        },
+                        {
+                            "nama": "Pranata Komputer Ahli Muda",
+                            "kategori": "Fungsional"
+                        }
+                    ],
+                    "sub_units": [
+                        {
+                            "nama": "Seksi Peningkatan Mutu Hakim",
+                            "tipe": "seksi",
+                            "kepala": "Kepala Seksi Peningkatan Mutu Hakim",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Seksi Peningkatan Mutu Hakim",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Analis Kebijakan Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Analis SDM Aparatur Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Pranata Komputer Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Analis Pengembangan Kompetensi ASN Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengolah Data dan Informasi",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        },
+                        {
+                            "nama": "Seksi Peningkatan Mutu Panitera dan Jurusita",
+                            "tipe": "seksi",
+                            "kepala": "Kepala Seksi Peningkatan Mutu Panitera dan Jurusita",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Seksi Peningkatan Mutu Panitera dan Jurusita",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Analis Kebijakan Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Analis SDM Aparatur Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Pranata Komputer Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Analis Pengembangan Kompetensi ASN Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Arsiparis Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengolah Data dan Informasi",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        },
+                        {
+                            "nama": "Seksi Evaluasi dan Rasionalisasi",
+                            "tipe": "seksi",
+                            "kepala": "Kepala Seksi Evaluasi dan Rasionalisasi",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Seksi Evaluasi dan Rasionalisasi",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Analis Kebijakan Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Analis SDM Aparatur Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Pranata Komputer Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Statistisi Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengolah Data dan Informasi",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "nama": "Sub Direktorat Data dan Evaluasi",
+                    "tipe": "subdirektorat",
+                    "kepala": "Kepala Sub Direktorat Data dan Evaluasi",
+                    "jabatan": [
+                        {
+                            "nama": "Kepala Sub Direktorat Data dan Evaluasi",
+                            "kategori": "Struktural"
+                        },
+                        {
+                            "nama": "Pranata Komputer Ahli Muda",
+                            "kategori": "Fungsional"
+                        },
+                        {
+                            "nama": "Statistisi Ahli Muda",
+                            "kategori": "Fungsional"
+                        }
+                    ],
+                    "sub_units": [
+                        {
+                            "nama": "Seksi Arsip dan Dokumentasi",
+                            "tipe": "seksi",
+                            "kepala": "Kepala Seksi Arsip dan Dokumentasi",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Seksi Arsip dan Dokumentasi",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Arsiparis Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengolah Data dan Informasi",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        },
+                        {
+                            "nama": "Seksi Data dan Informasi Tenaga Teknis Peradilan",
+                            "tipe": "seksi",
+                            "kepala": "Kepala Seksi Data dan Informasi Tenaga Teknis Peradilan",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Seksi Data dan Informasi Tenaga Teknis Peradilan",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pranata Komputer Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Statistisi Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengolah Data dan Informasi",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        },
+                        {
+                            "nama": "Seksi Evaluasi dan Pelaporan",
+                            "tipe": "seksi",
+                            "kepala": "Kepala Seksi Evaluasi dan Pelaporan",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Seksi Evaluasi dan Pelaporan",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Statistisi Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengolah Data dan Informasi",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "nama": "Sub Bagian Tata Usaha",
+                    "tipe": "subbagian",
+                    "kepala": "Kepala Sub Bagian Tata Usaha",
+                    "jabatan": [
+                        {
+                            "nama": "Kepala Sub Bagian Tata Usaha",
+                            "kategori": "Struktural"
+                        },
+                        {
+                            "nama": "Arsiparis Ahli Pertama",
+                            "kategori": "Fungsional"
+                        },
+                        {
+                            "nama": "Penata Layanan Operasional",
+                            "kategori": "Struktural"
+                        },
+                        {
+                            "nama": "Pengolah Data dan Informasi",
+                            "kategori": "Struktural"
+                        },
+                        {
+                            "nama": "Pengadministrasi Perkantoran",
+                            "kategori": "Struktural"
+                        }
+                    ],
+                    "sub_units": []
+                }
+            ]
+        },
+        "binadmin": {
+            "kode": "binadmin",
+            "nama": "Direktorat Pembinaan Administrasi Peradilan Agama",
+            "pimpinan": "Direktur Pembinaan Administrasi Peradilan Agama",
+            "jabatan": [
+                {
+                    "nama": "Direktur Pembinaan Administrasi Peradilan Agama",
+                    "kategori": "Struktural"
+                }
+            ],
+            "units": [
+                {
+                    "nama": "Sub Direktorat Tata Kelola",
+                    "tipe": "subdirektorat",
+                    "kepala": "Kepala Sub Direktorat Tata Kelola",
+                    "jabatan": [
+                        {
+                            "nama": "Kepala Sub Direktorat Tata Kelola",
+                            "kategori": "Struktural"
+                        },
+                        {
+                            "nama": "Analis Kebijakan Ahli Muda",
+                            "kategori": "Fungsional"
+                        },
+                        {
+                            "nama": "Perancang Peraturan Perundang-undangan Ahli Muda",
+                            "kategori": "Fungsional"
+                        }
+                    ],
+                    "sub_units": [
+                        {
+                            "nama": "Seksi Tata Persidangan",
+                            "tipe": "seksi",
+                            "kepala": "Kepala Seksi Tata Persidangan",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Seksi Tata Persidangan",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Analis Kebijakan Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Perancang Peraturan Perundang-undangan Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengolah Data dan Informasi",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Operator Layanan Operasional",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        },
+                        {
+                            "nama": "Seksi Pelayanan Peradilan",
+                            "tipe": "seksi",
+                            "kepala": "Kepala Seksi Pelayanan Peradilan",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Seksi Pelayanan Peradilan",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Analis Kebijakan Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Perancang Peraturan Perundang-undangan Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengolah Data dan Informasi",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        },
+                        {
+                            "nama": "Seksi Sarana Kerja Pengadilan",
+                            "tipe": "seksi",
+                            "kepala": "Kepala Seksi Sarana Kerja Pengadilan",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Seksi Sarana Kerja Pengadilan",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Analis Kebijakan Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Perancang Peraturan Perundang-undangan Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengolah Data dan Informasi",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Operator Layanan Operasional",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "nama": "Sub Direktorat Bimbingan dan Monitoring",
+                    "tipe": "subdirektorat",
+                    "kepala": "Kepala Sub Direktorat Bimbingan dan Monitoring",
+                    "jabatan": [
+                        {
+                            "nama": "Kepala Sub Direktorat Bimbingan dan Monitoring",
+                            "kategori": "Struktural"
+                        },
+                        {
+                            "nama": "Pranata Komputer Ahli Muda",
+                            "kategori": "Fungsional"
+                        }
+                    ],
+                    "sub_units": [
+                        {
+                            "nama": "Seksi Bimbingan I",
+                            "tipe": "seksi",
+                            "kepala": "Kepala Seksi Bimbingan I",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Seksi Bimbingan I",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pranata Komputer Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengolah Data dan Informasi",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        },
+                        {
+                            "nama": "Seksi Bimbingan II",
+                            "tipe": "seksi",
+                            "kepala": "Kepala Seksi Bimbingan II",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Seksi Bimbingan II",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pranata Komputer Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengolah Data dan Informasi",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        },
+                        {
+                            "nama": "Seksi Monitoring dan Evaluasi",
+                            "tipe": "seksi",
+                            "kepala": "Kepala Seksi Monitoring dan Evaluasi",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Seksi Monitoring dan Evaluasi",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pranata Komputer Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengolah Data dan Informasi",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "nama": "Sub Direktorat Statistik dan Dokumentasi",
+                    "tipe": "subdirektorat",
+                    "kepala": "Kepala Sub Direktorat Statistik dan Dokumentasi",
+                    "jabatan": [
+                        {
+                            "nama": "Kepala Sub Direktorat Statistik dan Dokumentasi",
+                            "kategori": "Struktural"
+                        },
+                        {
+                            "nama": "Statistisi Ahli Muda",
+                            "kategori": "Fungsional"
+                        },
+                        {
+                            "nama": "Pranata Komputer Ahli Muda",
+                            "kategori": "Fungsional"
+                        }
+                    ],
+                    "sub_units": [
+                        {
+                            "nama": "Seksi Statistik",
+                            "tipe": "seksi",
+                            "kepala": "Kepala Seksi Statistik",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Seksi Statistik",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Statistisi Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Pranata Komputer Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengolah Data dan Informasi",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        },
+                        {
+                            "nama": "Seksi Dokumentasi Wilayah Hukum",
+                            "tipe": "seksi",
+                            "kepala": "Kepala Seksi Dokumentasi Wilayah Hukum",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Seksi Dokumentasi Wilayah Hukum",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Statistisi Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Pranata Komputer Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengolah Data dan Informasi",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "nama": "Sub Bagian Tata Usaha",
+                    "tipe": "subbagian",
+                    "kepala": "Kepala Sub Bagian Tata Usaha",
+                    "jabatan": [
+                        {
+                            "nama": "Kepala Sub Bagian Tata Usaha",
+                            "kategori": "Struktural"
+                        },
+                        {
+                            "nama": "Arsiparis Ahli Pertama",
+                            "kategori": "Fungsional"
+                        },
+                        {
+                            "nama": "Penata Layanan Operasional",
+                            "kategori": "Struktural"
+                        },
+                        {
+                            "nama": "Pengolah Data dan Informasi",
+                            "kategori": "Struktural"
+                        },
+                        {
+                            "nama": "Pengadministrasi Perkantoran",
+                            "kategori": "Struktural"
+                        }
+                    ],
+                    "sub_units": []
+                }
+            ]
+        },
+        "pratalak": {
+            "kode": "pratalak",
+            "nama": "Direktorat Pranata dan Tata Laksana Perkara Perdata Agama",
+            "pimpinan": "Direktur Pranata dan Tata Laksana Perkara Perdata Agama",
+            "jabatan": [
+                {
+                    "nama": "Direktur Pranata dan Tata Laksana Perkara Perdata Agama",
+                    "kategori": "Struktural"
+                }
+            ],
+            "units": [
+                {
+                    "nama": "Sub Direktorat Syar' iyah",
+                    "tipe": "subdirektorat",
+                    "kepala": "Kepala Sub Direktorat Syar' iyah",
+                    "jabatan": [
+                        {
+                            "nama": "Kepala Sub Direktorat Syar' iyah",
+                            "kategori": "Struktural"
+                        },
+                        {
+                            "nama": "Analis Kebijakan Ahli Muda",
+                            "kategori": "Fungsional"
+                        },
+                        {
+                            "nama": "Perancang Peraturan Perundang-undangan Ahli Muda",
+                            "kategori": "Fungsional"
+                        }
+                    ],
+                    "sub_units": [
+                        {
+                            "nama": "Seksi Pengkajian Syar' iyah dan Hisab Rukyat",
+                            "tipe": "seksi",
+                            "kepala": "Kepala Seksi Pengkajian Syar' iyah dan Hisab Rukyat",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Seksi Pengkajian Syar' iyah dan Hisab Rukyat",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Analis Kebijakan Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Perancang Peraturan Perundang-undangan Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengolah Data dan Informasi",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Operator Layanan Operasional",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        },
+                        {
+                            "nama": "Seksi Kodifikasi dan Yurisprudensi Perkara Syar' iyah",
+                            "tipe": "seksi",
+                            "kepala": "Kepala Seksi Kodifikasi dan Yurisprudensi Perkara Syar' iyah",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Seksi Kodifikasi dan Yurisprudensi Perkara Syar' iyah",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Analis Kebijakan Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Perancang Peraturan Perundang-undangan Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengolah Data dan Informasi",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Operator Layanan Operasional",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        },
+                        {
+                            "nama": "Seksi Evaluasi dan Pengendalian",
+                            "tipe": "seksi",
+                            "kepala": "Kepala Seksi Evaluasi dan Pengendalian",
+                            "jabatan": [
+                                {
+                                    "nama": "Kepala Seksi Evaluasi dan Pengendalian",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Analis Kebijakan Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Perancang Peraturan Perundang-undangan Ahli Pertama",
+                                    "kategori": "Fungsional"
+                                },
+                                {
+                                    "nama": "Penata Layanan Operasional",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Pengolah Data dan Informasi",
+                                    "kategori": "Struktural"
+                                },
+                                {
+                                    "nama": "Operator Layanan Operasional",
+                                    "kategori": "Struktural"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}
