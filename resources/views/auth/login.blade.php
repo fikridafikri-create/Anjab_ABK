@@ -80,8 +80,8 @@
                 </div>
 
                 <!-- KOTAK FITUR OTOMATIS LOGIN ADMIN -->
-                <div class="mb-6 p-4 rounded-2xl bg-gradient-to-br from-emerald-50 via-teal-50 to-emerald-50/60 border-2 border-emerald-300 shadow-sm relative overflow-hidden">
-                    <div class="flex items-center justify-between mb-2.5">
+                <div class="mb-6 p-4 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 border-2 border-emerald-300/80 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
                         <div class="flex items-center space-x-2">
                             <span class="flex h-2.5 w-2.5 relative">
                                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -96,42 +96,17 @@
                         </span>
                     </div>
 
-                    <div class="text-xs text-slate-600 mb-3 space-y-1 bg-white/70 backdrop-blur-sm p-2.5 rounded-xl border border-emerald-200/60">
-                        <div class="flex items-center justify-between">
-                            <span class="text-slate-500 font-medium">Email Admin:</span>
-                            <span class="font-mono font-semibold text-emerald-800">admin@badilag.net</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-slate-500 font-medium">Kata Sandi:</span>
-                            <span class="font-mono font-semibold text-emerald-800">admin123</span>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <!-- Tombol Otomatis Masuk (1 Klik Langsung Submit) -->
-                        <button 
-                            type="button" 
-                            id="quickLoginBtn" 
-                            onclick="handleQuickLogin()"
-                            class="w-full flex items-center justify-center py-2.5 px-3 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 shadow-sm hover:shadow transition duration-150 group cursor-pointer">
-                            <svg class="w-4 h-4 mr-1.5 text-emerald-200 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                            </svg>
-                            <span>Masuk Cepat Admin</span>
-                        </button>
-
-                        <!-- Tombol Isi Formulir Saja -->
-                        <button 
-                            type="button" 
-                            id="fillFieldsBtn" 
-                            onclick="fillAdminCredentials()"
-                            class="w-full flex items-center justify-center py-2.5 px-3 rounded-xl text-xs font-semibold text-emerald-800 bg-white hover:bg-emerald-100/70 border border-emerald-300 transition duration-150 cursor-pointer">
-                            <svg class="w-4 h-4 mr-1 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
-                            </svg>
-                            <span>Isi Form Saja</span>
-                        </button>
-                    </div>
+                    <!-- Tombol Otomatis Masuk (1 Klik Langsung Submit) -->
+                    <button 
+                        type="button" 
+                        id="quickLoginBtn" 
+                        onclick="handleQuickLogin()"
+                        class="w-full flex items-center justify-center py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 shadow-sm hover:shadow transition duration-150 group cursor-pointer">
+                        <svg class="w-4 h-4 mr-2 text-emerald-200 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                        <span>Masuk Cepat Admin (1-Klik)</span>
+                    </button>
                 </div>
 
                 <!-- Notifikasi Flash -->
@@ -178,7 +153,7 @@
                                 type="text" 
                                 id="login" 
                                 name="login" 
-                                value="{{ old('login', 'admin@badilag.net') }}" 
+                                value="{{ old('login') }}" 
                                 placeholder="Masukkan NIP atau Email Anda" 
                                 autocomplete="username" 
                                 spellcheck="false" 
@@ -215,7 +190,6 @@
                                 type="password" 
                                 id="password" 
                                 name="password" 
-                                value="{{ old('password', 'admin123') }}"
                                 placeholder="Masukkan kata sandi" 
                                 autocomplete="current-password" 
                                 enterkeyhint="done"
