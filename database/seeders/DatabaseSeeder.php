@@ -14,6 +14,15 @@ class DatabaseSeeder extends Seeder
     {
         $users = [
             [
+                'name' => 'Administrator SI ANJAB',
+                'nip' => '198001012005011001',
+                'satuan_kerja' => 'Direktorat Jenderal Badan Peradilan Agama',
+                'jabatan' => 'Administrator Sistem',
+                'telepon' => '081122334455',
+                'email' => 'admin@badilag.net',
+                'password' => \Illuminate\Support\Facades\Hash::make('admin123'),
+            ],
+            [
                 'name' => 'Ahmad Fauzi, S.H., M.H.',
                 'nip' => '198501012010121001',
                 'satuan_kerja' => 'Direktorat Jenderal Badan Peradilan Agama',
