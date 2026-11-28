@@ -19,11 +19,17 @@ use Illuminate\Support\Facades\Route;
 |    Setelah login berhasil, arahkan ke Dashboard.
 */
 
+// Rute Entry Point: Klik domain selalu masuk ke Halaman Login terlebih dahulu
+Route::get('/', function () {
+    return redirect()->route('login');
+});
+
+// Rute Login & Logout (Dapat diakses langsung saat membuka domain)
+Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
+
 // Rute Pengunjung (Guest)
 Route::middleware('guest')->group(function () {
-    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-    Route::post('/login', [AuthController::class, 'login']);
-
     Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
     Route::post('/register', [AuthController::class, 'register']);
 
@@ -33,10 +39,6 @@ Route::middleware('guest')->group(function () {
 
 // Rute Pengguna Terautentikasi (Auth)
 Route::middleware('auth')->group(function () {
-    Route::get('/', function () {
-        return redirect()->route('dashboard');
-    });
-
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     
     // Fitur Anjab & ABK (Akses penuh untuk seluruh pengguna)

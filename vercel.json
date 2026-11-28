@@ -38,6 +38,8 @@
     "APP_DEBUG": "true",
     "APP_KEY": "base64:7dZfgsCKDqXHY2XwB4tTtiGN/nfwPpFVaOPIG9s4Gko=",
     "LOG_CHANNEL": "stderr",
+    "DB_CONNECTION": "sqlite",
+    "DB_DATABASE": "/tmp/database.sqlite",
     "CACHE_DRIVER": "array",
     "SESSION_DRIVER": "cookie",
     "VIEW_COMPILED_PATH": "/tmp/views",

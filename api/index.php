@@ -13,5 +13,13 @@ foreach ($tmpDirs as $dir) {
     }
 }
 
+// Inisialisasi database SQLite di /tmp untuk lingkungan serverless Vercel
+$dbPath = '/tmp/database.sqlite';
+$sourceDb = __DIR__ . '/../database/database.sqlite';
+
+if (!file_exists($dbPath) && file_exists($sourceDb)) {
+    @copy($sourceDb, $dbPath);
+}
+
 // Forward ke public/index.php
 require __DIR__ . '/../public/index.php';
