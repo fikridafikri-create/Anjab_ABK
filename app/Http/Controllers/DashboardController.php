@@ -87,11 +87,11 @@ class DashboardController extends Controller
         } catch (\Throwable $e) {
             // Fallback data riil Ditjen Badilag jika database offline/serverless
             $stats = [
-                'total_jabatan' => 255,
+                'total_jabatan' => 254,
                 'total_pegawai' => 110,
-                'struktural' => 140,
+                'struktural' => 139,
                 'fungsional' => 115,
-                'anjab_selesai' => 255,
+                'anjab_selesai' => 254,
                 'anjab_proses' => 0,
                 'persentase_anjab' => 100.0,
             ];
@@ -755,7 +755,7 @@ class DashboardController extends Controller
         // Pemetaan resmi dan akurat 110 pegawai berdasarkan data Excel ke ID Unit Kerja
         $pegawaiToUnitMap = [
             // Pimpinan & Sekretariat (Unit 1: Divisi, Unit 2..5: Renkeu, Unit 6..9: Kepeg, Unit 10..13: Ortala, Unit 14..17: Umum)
-            1 => 1, 15 => 1, 16 => 1, 17 => 1, 72 => 1,
+            1 => 1, 2 => 1, 15 => 1, 16 => 1, 17 => 1, 72 => 1,
             11 => 2, 56 => 2,
             18 => 3, 59 => 3, 81 => 3,
             19 => 4, 60 => 4, 73 => 4, 74 => 4, 82 => 4, 100 => 4,
@@ -792,7 +792,6 @@ class DashboardController extends Controller
             34 => 35,
 
             // === BINADMIN (Unit 36..48) ===
-            2 => 36,
             8 => 37,
             41 => 38, 106 => 38,
             42 => 39, 93 => 39,
@@ -1615,7 +1614,7 @@ class DashboardController extends Controller
     {
         return [
             // Pimpinan & Sekretariat (Unit 1: Divisi, Unit 2..5: Renkeu, Unit 6..9: Kepeg, Unit 10..13: Ortala, Unit 14..17: Umum)
-            1 => 1, 15 => 1, 16 => 1, 17 => 1, 72 => 1,
+            1 => 1, 2 => 1, 15 => 1, 16 => 1, 17 => 1, 72 => 1,
             11 => 2, 56 => 2,
             18 => 3, 59 => 3, 81 => 3,
             19 => 4, 60 => 4, 73 => 4, 74 => 4, 82 => 4, 100 => 4,
@@ -1652,7 +1651,6 @@ class DashboardController extends Controller
             34 => 35,
 
             // === BINADMIN (Unit 36..48) ===
-            2 => 36,
             8 => 37,
             41 => 38, 106 => 38,
             42 => 39, 93 => 39,
