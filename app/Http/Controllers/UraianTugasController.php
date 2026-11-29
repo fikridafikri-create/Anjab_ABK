@@ -84,8 +84,8 @@ class UraianTugasController extends Controller
         // Filter Kategori (Struktural, Fungsional)
         if ($request->filled('kategori') && $request->kategori !== 'all') {
             $katVal = trim($request->kategori);
-            if ($katVal === 'Pelaksana') {
-                $query->where('kategori', 'Struktural');
+            if ($katVal === 'Pelaksana' || $katVal === 'Struktural') {
+                $query->whereIn('kategori', ['Struktural', 'Pelaksana']);
             } else {
                 $query->where('kategori', $katVal);
             }

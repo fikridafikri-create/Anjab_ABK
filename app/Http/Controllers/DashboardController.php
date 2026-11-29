@@ -23,7 +23,7 @@ class DashboardController extends Controller
         try {
             // Ringkasan Riil Formasi Jabatan Ditjen Badilag MA-RI
             $totalJabatan = Jabatan::count();
-            $struktural = Jabatan::where('kategori', 'Struktural')->count();
+            $struktural = Jabatan::whereIn('kategori', ['Struktural', 'Pelaksana'])->count();
             $fungsional = Jabatan::where('kategori', 'Fungsional')->count();
 
             // Status Dokumen Analisis Jabatan (Lengkap jika memiliki uraianTugas dengan ikhtisar)
@@ -87,13 +87,13 @@ class DashboardController extends Controller
         } catch (\Throwable $e) {
             // Fallback data riil Ditjen Badilag jika database offline/serverless
             $stats = [
-                'total_jabatan' => 110,
+                'total_jabatan' => 255,
                 'total_pegawai' => 110,
-                'struktural' => 68,
-                'fungsional' => 42,
-                'anjab_selesai' => 92,
-                'anjab_proses' => 18,
-                'persentase_anjab' => 83.6,
+                'struktural' => 140,
+                'fungsional' => 115,
+                'anjab_selesai' => 255,
+                'anjab_proses' => 0,
+                'persentase_anjab' => 100.0,
             ];
 
             $satkerMonitor = [
@@ -230,8 +230,8 @@ class DashboardController extends Controller
 
         if ($request->filled('kategori') && $request->kategori !== 'all') {
             $katVal = trim($request->kategori);
-            if ($katVal === 'Pelaksana') {
-                $query->where('kategori', 'Struktural');
+            if ($katVal === 'Pelaksana' || $katVal === 'Struktural') {
+                $query->whereIn('kategori', ['Struktural', 'Pelaksana']);
             } else {
                 $query->where('kategori', $katVal);
             }
@@ -1682,7 +1682,9 @@ class DashboardController extends Controller
         $s = strtolower($str ?? '');
         $s = str_replace(["'", "’", "`", "-", "/", "(", ")", ",", "."], " ", $s);
         $s = str_replace(['pelaksana/terampil', 'pelaksana terampil'], 'terampil', $s);
-        $s = str_replace(['subbagian', 'subdirektorat', 'syar iyah', 'juru sita', 'pengawas keuangan negara'], ['sub bagian', 'sub direktorat', 'syariah', 'jurusita', ''], $s);
+        $s = str_replace(['operator penata layanan operasional'], 'penata layanan operasional', $s);
+        $s = str_replace(['klerek pengolah data dan informasi'], 'pengolah data dan informasi', $s);
+        $s = str_replace(['subbagian', 'subdirektorat', 'syar iyah', 'juru sita', 'pengawas keuangan negara', 'sdm aparatur'], ['sub bagian', 'sub direktorat', 'syariah', 'jurusita', '', 'sdm'], $s);
         return preg_replace('/\s+/', ' ', trim($s));
     }
 
@@ -1721,53 +1723,100 @@ class DashboardController extends Controller
             }
             if (!$kepala && count($availablePegs) > 0) $kepala = $availablePegs[0];
 
+            $jabAssignments = [];
+            foreach ($unitJabs as $j) {
+                $jabAssignments[$j->id] = [];
+            }
+
+            // Pimpinan
+            if ($kepala) {
+                foreach ($unitJabs as $j) {
+                    $jNorm = $this->normalizeJabatanText($j->nama_jabatan ?: $j->jabatan);
+                    if (str_starts_with($jNorm, 'kepala') || str_starts_with($jNorm, 'direktur') || str_starts_with($jNorm, 'sekretaris')) {
+                        $jabAssignments[$j->id][] = $kepala;
+                        $assignedPegIds[] = $kepala->id;
+                        break;
+                    }
+                }
+            }
+
+            // Exact match
+            foreach ($unitJabs as $j) {
+                $jName = $j->nama_jabatan ?: $j->jabatan;
+                foreach ($availablePegs as $p) {
+                    if (in_array($p->id, $assignedPegIds)) continue;
+                    $pJab = trim(explode(',', $p->jabatan)[0]);
+                    if (strcasecmp($pJab, $jName) === 0) {
+                        $jabAssignments[$j->id][] = $p;
+                        $assignedPegIds[] = $p->id;
+                    }
+                }
+            }
+
+            // Substring / Normalized match
             foreach ($unitJabs as $j) {
                 $jName = $j->nama_jabatan ?: $j->jabatan;
                 $jNorm = $this->normalizeJabatanText($jName);
-                $assigned = [];
-
-                if ($kepala && !in_array($kepala->id, $assignedPegIds)) {
-                    if (str_starts_with($jNorm, 'kepala') || str_starts_with($jNorm, 'direktur') || str_starts_with($jNorm, 'sekretaris')) {
-                        $assigned[] = $kepala;
-                        $assignedPegIds[] = $kepala->id;
-                    }
-                }
-
-                if (empty($assigned)) {
-                    foreach ($availablePegs as $p) {
-                        if (in_array($p->id, $assignedPegIds)) continue;
-                        $pJab = trim(explode(',', $p->jabatan)[0]);
-                        if (strcasecmp($pJab, $jName) === 0) {
-                            $assigned[] = $p;
-                            $assignedPegIds[] = $p->id;
-                            break;
-                        }
-                    }
-                }
-
-                if (empty($assigned)) {
-                    foreach ($availablePegs as $p) {
-                        if (in_array($p->id, $assignedPegIds)) continue;
-                        $pJab = trim(explode(',', $p->jabatan)[0]);
-                        $pNorm = $this->normalizeJabatanText($pJab);
-                        if (!empty($pNorm) && !empty($jNorm) && ($pNorm === $jNorm || strpos($pNorm, $jNorm) !== false || strpos($jNorm, $pNorm) !== false)) {
-                            $assigned[] = $p;
-                            $assignedPegIds[] = $p->id;
-                            break;
-                        }
-                    }
-                }
-
                 foreach ($availablePegs as $p) {
                     if (in_array($p->id, $assignedPegIds)) continue;
                     $pJab = trim(explode(',', $p->jabatan)[0]);
                     $pNorm = $this->normalizeJabatanText($pJab);
-                    if (strcasecmp($pJab, $jName) === 0 || (!empty($pNorm) && !empty($jNorm) && ($pNorm === $jNorm || strpos($pNorm, $jNorm) !== false || strpos($jNorm, $pNorm) !== false))) {
-                        $assigned[] = $p;
+                    if (!empty($pNorm) && !empty($jNorm) && ($pNorm === $jNorm || strpos($pNorm, $jNorm) !== false || strpos($jNorm, $pNorm) !== false)) {
+                        $jabAssignments[$j->id][] = $p;
                         $assignedPegIds[] = $p->id;
                     }
                 }
+            }
 
+            // Keyword overlap match in unit
+            foreach ($availablePegs as $p) {
+                if (in_array($p->id, $assignedPegIds)) continue;
+                $pJab = trim(explode(',', $p->jabatan)[0]);
+                $pNorm = $this->normalizeJabatanText($pJab);
+                
+                $bestJabId = null;
+                $keywords = ['komputer', 'arsiparis', 'hukum', 'keuangan', 'apbn', 'sdm', 'perencanaan', 'operator', 'penata layanan', 'pengolah data', 'pengelola', 'klerek', 'analis', 'statistisi'];
+                foreach ($unitJabs as $j) {
+                    $jNorm = $this->normalizeJabatanText($j->nama_jabatan ?: $j->jabatan);
+                    foreach ($keywords as $kw) {
+                        if (str_contains($pNorm, $kw) && str_contains($jNorm, $kw)) {
+                            $bestJabId = $j->id;
+                            break 2;
+                        }
+                    }
+                }
+                if ($bestJabId) {
+                    $jabAssignments[$bestJabId][] = $p;
+                    $assignedPegIds[] = $p->id;
+                }
+            }
+
+            // Fallback: assign remaining unassigned pegawais in unit to empty jabatans in unit
+            foreach ($availablePegs as $p) {
+                if (in_array($p->id, $assignedPegIds)) continue;
+                $targetJabId = null;
+                foreach ($unitJabs as $j) {
+                    $jNorm = $this->normalizeJabatanText($j->nama_jabatan ?: $j->jabatan);
+                    if (str_starts_with($jNorm, 'kepala') || str_starts_with($jNorm, 'direktur') || str_starts_with($jNorm, 'sekretaris')) continue;
+                    if (empty($jabAssignments[$j->id])) {
+                        $targetJabId = $j->id;
+                        break;
+                    }
+                }
+                if (!$targetJabId) {
+                    foreach ($unitJabs as $j) {
+                        $targetJabId = $j->id;
+                        break;
+                    }
+                }
+                if ($targetJabId) {
+                    $jabAssignments[$targetJabId][] = $p;
+                    $assignedPegIds[] = $p->id;
+                }
+            }
+
+            foreach ($unitJabs as $j) {
+                $assigned = $jabAssignments[$j->id] ?? [];
                 $isTerisi = count($assigned) > 0;
                 $occupancy[$j->id] = [
                     'is_terisi' => $isTerisi,
