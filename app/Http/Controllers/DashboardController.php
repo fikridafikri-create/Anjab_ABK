@@ -1692,136 +1692,174 @@ class DashboardController extends Controller
      */
     public function getJabatanOccupancy(): array
     {
-        $allPegawais = Pegawai::orderBy('no_urut', 'asc')->get();
-        $pegawaiToUnitMap = $this->getPegawaiToUnitMap();
+        $pegs = Pegawai::orderBy('no_urut', 'asc')->get();
+        $pegToUnit = $this->getPegawaiToUnitMap();
+        $jabs = Jabatan::whereNotNull('unit_id')->orderBy('id', 'asc')->get();
+        $allUnits = Unit::all()->keyBy('id');
 
-        $unitPegawais = [];
-        $pegawaiByNoUrut = $allPegawais->keyBy('no_urut');
-        foreach ($pegawaiToUnitMap as $noUrut => $uId) {
-            if ($pegawaiByNoUrut->has($noUrut)) {
-                $unitPegawais[$uId][] = $pegawaiByNoUrut->get($noUrut);
+        $assignedJabIds = []; // jabId => Pegawai object
+        $assignedPegIds = []; // pegId => jabId
+
+        // Pass 1: Match Pimpinan within unit
+        foreach ($pegs as $p) {
+            if (isset($assignedPegIds[$p->id])) continue;
+            $pClean = strtolower($p->jabatan);
+            $isPimpinan = str_starts_with($pClean, 'kepala') || str_starts_with($pClean, 'direktur') || str_starts_with($pClean, 'sekretaris');
+            if (!$isPimpinan) continue;
+
+            $uId = $pegToUnit[$p->no_urut] ?? null;
+            $pNorm = $this->normalizeJabatanText(explode(',', $p->jabatan)[0]);
+
+            foreach ($jabs as $j) {
+                if (isset($assignedJabIds[$j->id])) continue;
+                if ($uId && $j->unit_id !== $uId) continue;
+
+                $jNorm = $this->normalizeJabatanText($j->nama_jabatan ?: $j->jabatan);
+                if (str_starts_with($jNorm, 'kepala') || str_starts_with($jNorm, 'direktur') || str_starts_with($jNorm, 'sekretaris')) {
+                    if ($pNorm === $jNorm || strpos($pNorm, $jNorm) !== false || strpos($jNorm, $pNorm) !== false) {
+                        $assignedJabIds[$j->id] = $p;
+                        $assignedPegIds[$p->id] = $j->id;
+                        break;
+                    }
+                }
             }
         }
 
-        $dbJabs = Jabatan::whereNotNull('unit_id')->get();
-        $occupancy = [];
-        $jabsByUnit = $dbJabs->groupBy('unit_id');
+        // Pass 2: Exact name match within unit
+        foreach ($pegs as $p) {
+            if (isset($assignedPegIds[$p->id])) continue;
+            $uId = $pegToUnit[$p->no_urut] ?? null;
+            $pJab = trim(explode(',', $p->jabatan)[0]);
 
-        foreach ($jabsByUnit as $unitId => $unitJabs) {
-            $availablePegs = $unitPegawais[$unitId] ?? [];
-            $assignedPegIds = [];
+            foreach ($jabs as $j) {
+                if (isset($assignedJabIds[$j->id])) continue;
+                if ($uId && $j->unit_id !== $uId) continue;
 
-            $kepala = null;
-            foreach ($availablePegs as $p) {
-                $cleanJab = strtolower($p->jabatan);
-                if (str_starts_with($cleanJab, 'kepala') || str_starts_with($cleanJab, 'direktur') || str_starts_with($cleanJab, 'sekretaris')) {
-                    $kepala = $p;
+                $jName = $j->nama_jabatan ?: $j->jabatan;
+                if (strcasecmp($pJab, $jName) === 0) {
+                    $assignedJabIds[$j->id] = $p;
+                    $assignedPegIds[$p->id] = $j->id;
                     break;
                 }
             }
-            if (!$kepala && count($availablePegs) > 0) $kepala = $availablePegs[0];
+        }
 
-            $jabAssignments = [];
-            foreach ($unitJabs as $j) {
-                $jabAssignments[$j->id] = [];
+        // Pass 3: Normalized name match within unit
+        foreach ($pegs as $p) {
+            if (isset($assignedPegIds[$p->id])) continue;
+            $uId = $pegToUnit[$p->no_urut] ?? null;
+            $pNorm = $this->normalizeJabatanText(explode(',', $p->jabatan)[0]);
+
+            foreach ($jabs as $j) {
+                if (isset($assignedJabIds[$j->id])) continue;
+                if ($uId && $j->unit_id !== $uId) continue;
+
+                $jNorm = $this->normalizeJabatanText($j->nama_jabatan ?: $j->jabatan);
+                if ($pNorm === $jNorm || strpos($pNorm, $jNorm) !== false || strpos($jNorm, $pNorm) !== false) {
+                    $assignedJabIds[$j->id] = $p;
+                    $assignedPegIds[$p->id] = $j->id;
+                    break;
+                }
+            }
+        }
+
+        // Pass 4: Keyword match within unit
+        $keywords = ['komputer', 'arsiparis', 'hukum', 'keuangan', 'apbn', 'sdm', 'perencanaan', 'operator', 'penata layanan', 'pengolah data', 'pengelola', 'klerek', 'analis', 'statistisi'];
+        foreach ($pegs as $p) {
+            if (isset($assignedPegIds[$p->id])) continue;
+            $uId = $pegToUnit[$p->no_urut] ?? null;
+            $pNorm = $this->normalizeJabatanText(explode(',', $p->jabatan)[0]);
+
+            foreach ($jabs as $j) {
+                if (isset($assignedJabIds[$j->id])) continue;
+                if ($uId && $j->unit_id !== $uId) continue;
+
+                $jNorm = $this->normalizeJabatanText($j->nama_jabatan ?: $j->jabatan);
+                foreach ($keywords as $kw) {
+                    if (str_contains($pNorm, $kw) && str_contains($jNorm, $kw)) {
+                        $assignedJabIds[$j->id] = $p;
+                        $assignedPegIds[$p->id] = $j->id;
+                        break 2;
+                    }
+                }
+            }
+        }
+
+        // Pass 5: Any remaining unassigned jab in the same unit
+        foreach ($pegs as $p) {
+            if (isset($assignedPegIds[$p->id])) continue;
+            $uId = $pegToUnit[$p->no_urut] ?? null;
+
+            foreach ($jabs as $j) {
+                if (isset($assignedJabIds[$j->id])) continue;
+                if ($uId && $j->unit_id !== $uId) continue;
+
+                $jNorm = $this->normalizeJabatanText($j->nama_jabatan ?: $j->jabatan);
+                if (str_starts_with($jNorm, 'kepala') || str_starts_with($jNorm, 'direktur') || str_starts_with($jNorm, 'sekretaris')) continue;
+
+                $assignedJabIds[$j->id] = $p;
+                $assignedPegIds[$p->id] = $j->id;
+                break;
+            }
+        }
+
+        // Pass 6: Match in the same division
+        foreach ($pegs as $p) {
+            if (isset($assignedPegIds[$p->id])) continue;
+            $uId = $pegToUnit[$p->no_urut] ?? null;
+
+            $divKey = 'sekretariat';
+            if ($uId && $allUnits->has($uId)) {
+                $curr = $allUnits->get($uId);
+                while ($curr && $curr->parent_id && $curr->tipe !== 'divisi') {
+                    $curr = $allUnits->get($curr->parent_id);
+                }
+                if (str_contains(strtolower($curr->nama), 'tenaga teknis')) $divKey = 'binganis';
+                elseif (str_contains(strtolower($curr->nama), 'administrasi')) $divKey = 'binadmin';
+                elseif (str_contains(strtolower($curr->nama), 'pranata')) $divKey = 'pratalak';
             }
 
-            // Pimpinan
-            if ($kepala) {
-                foreach ($unitJabs as $j) {
-                    $jNorm = $this->normalizeJabatanText($j->nama_jabatan ?: $j->jabatan);
-                    if (str_starts_with($jNorm, 'kepala') || str_starts_with($jNorm, 'direktur') || str_starts_with($jNorm, 'sekretaris')) {
-                        $jabAssignments[$j->id][] = $kepala;
-                        $assignedPegIds[] = $kepala->id;
-                        break;
+            $pNorm = $this->normalizeJabatanText(explode(',', $p->jabatan)[0]);
+
+            foreach ($jabs as $j) {
+                if (isset($assignedJabIds[$j->id])) continue;
+                if ($j->division_id !== $divKey) continue;
+
+                $jNorm = $this->normalizeJabatanText($j->nama_jabatan ?: $j->jabatan);
+                if (str_starts_with($jNorm, 'kepala') || str_starts_with($jNorm, 'direktur') || str_starts_with($jNorm, 'sekretaris')) continue;
+
+                foreach ($keywords as $kw) {
+                    if (str_contains($pNorm, $kw) && str_contains($jNorm, $kw)) {
+                        $assignedJabIds[$j->id] = $p;
+                        $assignedPegIds[$p->id] = $j->id;
+                        break 2;
                     }
                 }
             }
 
-            // Exact match
-            foreach ($unitJabs as $j) {
-                $jName = $j->nama_jabatan ?: $j->jabatan;
-                foreach ($availablePegs as $p) {
-                    if (in_array($p->id, $assignedPegIds)) continue;
-                    $pJab = trim(explode(',', $p->jabatan)[0]);
-                    if (strcasecmp($pJab, $jName) === 0) {
-                        $jabAssignments[$j->id][] = $p;
-                        $assignedPegIds[] = $p->id;
-                    }
-                }
-            }
+            if (!isset($assignedPegIds[$p->id])) {
+                foreach ($jabs as $j) {
+                    if (isset($assignedJabIds[$j->id])) continue;
+                    if ($j->division_id !== $divKey) continue;
 
-            // Substring / Normalized match
-            foreach ($unitJabs as $j) {
-                $jName = $j->nama_jabatan ?: $j->jabatan;
-                $jNorm = $this->normalizeJabatanText($jName);
-                foreach ($availablePegs as $p) {
-                    if (in_array($p->id, $assignedPegIds)) continue;
-                    $pJab = trim(explode(',', $p->jabatan)[0]);
-                    $pNorm = $this->normalizeJabatanText($pJab);
-                    if (!empty($pNorm) && !empty($jNorm) && ($pNorm === $jNorm || strpos($pNorm, $jNorm) !== false || strpos($jNorm, $pNorm) !== false)) {
-                        $jabAssignments[$j->id][] = $p;
-                        $assignedPegIds[] = $p->id;
-                    }
-                }
-            }
-
-            // Keyword overlap match in unit
-            foreach ($availablePegs as $p) {
-                if (in_array($p->id, $assignedPegIds)) continue;
-                $pJab = trim(explode(',', $p->jabatan)[0]);
-                $pNorm = $this->normalizeJabatanText($pJab);
-                
-                $bestJabId = null;
-                $keywords = ['komputer', 'arsiparis', 'hukum', 'keuangan', 'apbn', 'sdm', 'perencanaan', 'operator', 'penata layanan', 'pengolah data', 'pengelola', 'klerek', 'analis', 'statistisi'];
-                foreach ($unitJabs as $j) {
-                    $jNorm = $this->normalizeJabatanText($j->nama_jabatan ?: $j->jabatan);
-                    foreach ($keywords as $kw) {
-                        if (str_contains($pNorm, $kw) && str_contains($jNorm, $kw)) {
-                            $bestJabId = $j->id;
-                            break 2;
-                        }
-                    }
-                }
-                if ($bestJabId) {
-                    $jabAssignments[$bestJabId][] = $p;
-                    $assignedPegIds[] = $p->id;
-                }
-            }
-
-            // Fallback: assign remaining unassigned pegawais in unit to empty jabatans in unit
-            foreach ($availablePegs as $p) {
-                if (in_array($p->id, $assignedPegIds)) continue;
-                $targetJabId = null;
-                foreach ($unitJabs as $j) {
                     $jNorm = $this->normalizeJabatanText($j->nama_jabatan ?: $j->jabatan);
                     if (str_starts_with($jNorm, 'kepala') || str_starts_with($jNorm, 'direktur') || str_starts_with($jNorm, 'sekretaris')) continue;
-                    if (empty($jabAssignments[$j->id])) {
-                        $targetJabId = $j->id;
-                        break;
-                    }
-                }
-                if (!$targetJabId) {
-                    foreach ($unitJabs as $j) {
-                        $targetJabId = $j->id;
-                        break;
-                    }
-                }
-                if ($targetJabId) {
-                    $jabAssignments[$targetJabId][] = $p;
-                    $assignedPegIds[] = $p->id;
-                }
-            }
 
-            foreach ($unitJabs as $j) {
-                $assigned = $jabAssignments[$j->id] ?? [];
-                $isTerisi = count($assigned) > 0;
-                $occupancy[$j->id] = [
-                    'is_terisi' => $isTerisi,
-                    'status' => $isTerisi ? 'ada' : 'tidak_ada',
-                    'pemangku_list' => array_map(fn($p) => $p->nama, $assigned),
-                ];
+                    $assignedJabIds[$j->id] = $p;
+                    $assignedPegIds[$p->id] = $j->id;
+                    break;
+                }
             }
+        }
+
+        $occupancy = [];
+        foreach ($jabs as $j) {
+            $isTerisi = isset($assignedJabIds[$j->id]);
+            $occupancy[$j->id] = [
+                'is_terisi' => $isTerisi,
+                'status' => $isTerisi ? 'ada' : 'tidak_ada',
+                'pemangku_list' => $isTerisi ? [$assignedJabIds[$j->id]->nama] : [],
+            ];
         }
 
         return $occupancy;
