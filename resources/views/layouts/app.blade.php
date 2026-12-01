@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="h-full @hasSection('light_glass_theme') bg-emerald-50 light-glass-shell @else bg-slate-100 @endif">
+<html lang="id" class="h-full bg-slate-100">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,8 +21,6 @@
     <!-- Alpine.js Core (Loaded with defer in head) -->
     <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js" defer></script>
 
-    @hasSection('light_glass_theme')
-    @else
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -63,7 +61,6 @@
             }
         }
     </script>
-    @endif
 
     <style>
         [x-cloak] { display: none !important; }
@@ -73,17 +70,16 @@
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
     </style>
     @stack('styles')
-    @stack('head')
 </head>
-<body class="h-full font-sans antialiased flex flex-col @hasSection('light_glass_theme') text-slate-800 bg-gradient-to-br from-emerald-50/90 via-white to-green-50/80 @else text-slate-800 bg-slate-100 @endif">
+<body class="h-full font-sans antialiased text-slate-800 bg-slate-100 flex flex-col">
 
     <div class="flex-1 flex overflow-hidden">
         
         <!-- BACKDROP MOBILE SIDEBAR -->
-        <div id="sidebarBackdrop" class="fixed inset-0 z-40 bg-emerald-950/35 backdrop-blur-sm hidden lg:hidden transition-opacity"></div>
+        <div id="sidebarBackdrop" class="fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm hidden lg:hidden transition-opacity"></div>
 
-        <!-- SIDEBAR UTAMA DITJEN BADILAG MA-RI (Responsif + GPU will-change: transform) -->
-        <aside id="mainSidebar" style="will-change: transform;" class="fixed lg:static inset-y-0 left-0 z-50 w-72 text-white flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out shadow-2xl lg:shadow-none shrink-0 @hasSection('light_glass_theme') bg-gradient-to-b from-badilag-950/95 via-badilag-900/95 to-emerald-950/95 backdrop-blur-xl border-r border-emerald-500/20 @else bg-gradient-to-b from-badilag-950 via-badilag-900 to-emerald-950 @endif">
+        <!-- SIDEBAR UTAMA DITJEN BADILAG MA-RI -->
+        <aside id="mainSidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-72 bg-gradient-to-b from-badilag-950 via-badilag-900 to-emerald-950 text-white flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out shadow-2xl lg:shadow-none shrink-0">
             
             <!-- Bagian Atas Sidebar: Logo & Navigasi -->
             <div class="flex-1 flex flex-col overflow-y-auto">
@@ -236,14 +232,14 @@
         <div class="flex-1 flex flex-col min-w-0 overflow-y-auto">
             
             <!-- TOPBAR HEADER -->
-            <header class="sticky top-0 z-30 @hasSection('light_glass_theme') bg-white/75 backdrop-blur-xl border-b border-emerald-500/15 shadow-xs @else bg-white border-b border-slate-200/90 shadow-xs @endif">
+            <header class="bg-white border-b border-slate-200/90 sticky top-0 z-30 shadow-xs">
                 <div class="px-3 sm:px-6 lg:px-8 py-3 sm:py-3.5 flex items-center justify-between gap-3">
                     
                     <!-- Mobile Hamburger Button & Title -->
                     <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0 flex-1">
                         <button type="button" 
                                 id="mobileSidebarToggle" 
-                                class="p-2 rounded-lg text-slate-600 hover:text-emerald-800 hover:bg-emerald-50 lg:hidden focus:outline-none shrink-0"
+                                class="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 lg:hidden focus:outline-none shrink-0"
                                 aria-label="Buka Menu Navigasi">
                             <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
@@ -263,7 +259,7 @@
                     <div class="flex items-center space-x-2 sm:space-x-4 shrink-0">
                         
                         <!-- Badge Satker Aktif -->
-                        <div class="hidden lg:flex items-center px-3 py-1.5 rounded-full bg-emerald-50/90 border border-emerald-200/80 text-xs font-medium text-emerald-800 max-w-xs">
+                        <div class="hidden lg:flex items-center px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-800 max-w-xs">
                             <svg class="w-3.5 h-3.5 mr-1.5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
                             <span class="truncate leading-tight">{{ Auth::user()->satuan_kerja }}</span>
                         </div>
@@ -299,7 +295,7 @@
             </main>
 
             <!-- FOOTER RESMI KONSISTEN -->
-            <footer class="py-3 sm:py-4 px-4 sm:px-6 text-center text-xs text-slate-500 border-t @hasSection('light_glass_theme') border-emerald-500/15 bg-white/70 backdrop-blur-md @else border-slate-200 bg-white @endif">
+            <footer class="py-3 sm:py-4 px-4 sm:px-6 text-center text-xs text-slate-500 border-t border-slate-200 bg-white">
                 <p>&copy; {{ date('Y') }} Direktorat Jenderal Badan Peradilan Agama &bull; Mahkamah Agung RI</p>
             </footer>
 
