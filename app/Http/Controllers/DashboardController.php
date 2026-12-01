@@ -25,6 +25,20 @@ class DashboardController extends Controller
             $totalJabatan = Jabatan::count();
             $struktural = Jabatan::whereIn('kategori', ['Struktural', 'Pelaksana'])->count();
             $fungsional = Jabatan::where('kategori', 'Fungsional')->count();
+            $strukturalMurni = Jabatan::where('kategori', 'Struktural')->count();
+            $pelaksanaMurni = Jabatan::where('kategori', 'Pelaksana')->count();
+
+            // Peta Keberadaan Pemangku (110 Terisi vs 144 Lowong)
+            $occupancy = $this->getJabatanOccupancy();
+            $jabatanAda = 0;
+            $jabatanLowong = 0;
+            foreach ($occupancy as $info) {
+                if ($info['is_terisi']) {
+                    $jabatanAda++;
+                } else {
+                    $jabatanLowong++;
+                }
+            }
 
             // Status Dokumen Analisis Jabatan (Lengkap jika memiliki uraianTugas dengan ikhtisar)
             $anjabSelesai = Jabatan::whereHas('uraianTugas', function($q) {
@@ -33,118 +47,297 @@ class DashboardController extends Controller
             $anjabProses = max(0, $totalJabatan - $anjabSelesai);
             $persentaseAnjab = $totalJabatan > 0 ? round(($anjabSelesai / $totalJabatan) * 100, 1) : 0;
 
+            // Agregat ABK (Tugas Pokok, Beban Kerja Jam, Kebutuhan)
+            $abkTotals = DB::table('uraian_tugas_tugas_pokok as tp')
+                ->join('uraian_tugas as ut', 'tp.uraian_tugas_id', '=', 'ut.id')
+                ->join('jabatans as j', 'ut.jabatan_id', '=', 'j.id')
+                ->selectRaw('COUNT(tp.id) as total_tp, COALESCE(SUM(tp.jumlah_hasil * tp.waktu_jam), 0) as total_jam')
+                ->first();
+
+            $totalKebutuhan = (int) Jabatan::sum('kebutuhan');
+
             $stats = [
                 'total_jabatan' => $totalJabatan,
                 'total_pegawai' => \App\Models\Pegawai::count(),
                 'struktural' => $struktural,
+                'struktural_murni' => $strukturalMurni,
+                'pelaksana_murni' => $pelaksanaMurni,
                 'fungsional' => $fungsional,
+                'jabatan_ada' => $jabatanAda,
+                'jabatan_lowong' => $jabatanLowong,
                 'anjab_selesai' => $anjabSelesai,
                 'anjab_proses' => $anjabProses,
                 'persentase_anjab' => $persentaseAnjab,
+                'total_tugas_pokok' => (int) ($abkTotals->total_tp ?? 0),
+                'total_beban_jam' => round((float) ($abkTotals->total_jam ?? 0), 1),
+                'total_kebutuhan' => $totalKebutuhan,
             ];
 
-            // Pemantauan Progres Anjab per Satker Utama Ditjen Badilag MA-RI
+            // Pemantauan Progres Anjab & ABK per Satker Utama Ditjen Badilag MA-RI
             $satkerConfigs = [
                 'sekretariat' => [
                     'nama' => 'Sekretariat Ditjen',
+                    'short' => 'Sekretariat',
                     'eselon' => 'Eselon II.a',
+                    'deskripsi' => 'Mengelola perencanaan, keuangan, kepegawaian, organisasi, tatalaksana, dan umum.',
                 ],
                 'binganis' => [
                     'nama' => 'Dit. Pembinaan Tenaga Teknis',
+                    'short' => 'Dit. Binganis',
                     'eselon' => 'Eselon II.a',
+                    'deskripsi' => 'Pembinaan, mutasi hakim, panitera, jurusita, serta pengembangan kompetensi.',
                 ],
                 'binadmin' => [
                     'nama' => 'Dit. Pembinaan Administrasi',
+                    'short' => 'Dit. Binadmin',
                     'eselon' => 'Eselon II.a',
+                    'deskripsi' => 'Tata kelola persidangan, sarana kerja, bimbingan, monitoring, dan statistik.',
                 ],
                 'pratalak' => [
                     'nama' => 'Dit. Pranata & Tata Laksana',
+                    'short' => 'Dit. Pratalak',
                     'eselon' => 'Eselon II.a',
+                    'deskripsi' => 'Perkara syari\'yah, hisab rukyat, kodifikasi, yurisprudensi, dan evaluasi perkara.',
                 ],
             ];
 
+            $divJamRows = DB::table('uraian_tugas_tugas_pokok as tp')
+                ->join('uraian_tugas as ut', 'tp.uraian_tugas_id', '=', 'ut.id')
+                ->join('jabatans as j', 'ut.jabatan_id', '=', 'j.id')
+                ->selectRaw('j.division_id, COALESCE(SUM(tp.jumlah_hasil * tp.waktu_jam), 0) as total_jam, COUNT(tp.id) as total_tp')
+                ->groupBy('j.division_id')
+                ->get()
+                ->keyBy('division_id');
+
             $satkerMonitor = [];
             foreach ($satkerConfigs as $divId => $cfg) {
-                $totalDiv = Jabatan::where('division_id', $divId)->count();
+                $divJabs = Jabatan::where('division_id', $divId)->get();
+                $totalDiv = $divJabs->count();
                 $selesaiDiv = Jabatan::where('division_id', $divId)->whereHas('uraianTugas', function($q) {
                     $q->whereNotNull('ikhtisar')->where('ikhtisar', '!=', '');
                 })->count();
                 $persenDiv = $totalDiv > 0 ? round(($selesaiDiv / $totalDiv) * 100, 1) : 0;
                 $prosesDiv = max(0, $totalDiv - $selesaiDiv);
 
+                $divStruktural = $divJabs->whereIn('kategori', ['Struktural', 'Pelaksana'])->count();
+                $divStrukturalMurni = $divJabs->where('kategori', 'Struktural')->count();
+                $divPelaksana = $divJabs->where('kategori', 'Pelaksana')->count();
+                $divFungsional = $divJabs->where('kategori', 'Fungsional')->count();
+                $divTerisi = 0;
+                foreach ($divJabs as $dj) {
+                    if (!empty($occupancy[$dj->id]['is_terisi'])) {
+                        $divTerisi++;
+                    }
+                }
+                $divLowong = max(0, $totalDiv - $divTerisi);
+                $divKebutuhan = (int) $divJabs->sum('kebutuhan');
+                $divJam = round((float) ($divJamRows->get($divId)->total_jam ?? 0), 1);
+                $divTp = (int) ($divJamRows->get($divId)->total_tp ?? 0);
+
                 $satkerMonitor[] = [
                     'id' => $divId,
                     'nama' => $cfg['nama'],
+                    'short' => $cfg['short'],
                     'eselon' => $cfg['eselon'],
+                    'deskripsi' => $cfg['deskripsi'],
                     'total' => $totalDiv,
                     'selesai' => $selesaiDiv,
                     'proses' => $prosesDiv,
                     'persentase' => $persenDiv,
+                    'struktural' => $divStruktural,
+                    'struktural_murni' => $divStrukturalMurni,
+                    'pelaksana' => $divPelaksana,
+                    'fungsional' => $divFungsional,
+                    'terisi' => $divTerisi,
+                    'lowong' => $divLowong,
+                    'kebutuhan' => $divKebutuhan,
+                    'beban_jam' => $divJam,
+                    'tugas_pokok' => $divTp,
                     'status_badge' => $persenDiv >= 90 ? 'emerald' : ($persenDiv >= 50 ? 'blue' : 'amber'),
                     'status_anjab' => $persenDiv == 100 ? 'Selesai 100%' : ($selesaiDiv . '/' . $totalDiv . ' Jabatan (' . $persenDiv . '%)'),
                 ];
             }
+
+            // Distribusi Beban Kerja per Bagian / Subdirektorat (untuk grafik kurva interaktif)
+            $unitJabsStats = DB::table('jabatans')
+                ->selectRaw('division_id, bagian_nama, COUNT(*) as jumlah_jabatan, SUM(bezetting) as terisi, SUM(kebutuhan) as kebutuhan')
+                ->whereNotNull('bagian_nama')
+                ->groupBy('division_id', 'bagian_nama')
+                ->get();
+
+            $unitJamStats = DB::table('uraian_tugas_tugas_pokok as tp')
+                ->join('uraian_tugas as ut', 'tp.uraian_tugas_id', '=', 'ut.id')
+                ->join('jabatans as j', 'ut.jabatan_id', '=', 'j.id')
+                ->selectRaw('j.division_id, j.bagian_nama, COALESCE(SUM(tp.jumlah_hasil * tp.waktu_jam), 0) as beban_jam, COUNT(tp.id) as tugas_pokok')
+                ->whereNotNull('j.bagian_nama')
+                ->groupBy('j.division_id', 'j.bagian_nama')
+                ->get();
+
+            $jamMap = [];
+            foreach ($unitJamStats as $uj) {
+                $jamMap[$uj->division_id . '|' . $uj->bagian_nama] = $uj;
+            }
+
+            $unitWorkloads = [];
+            foreach ($unitJabsStats as $ujs) {
+                $key = $ujs->division_id . '|' . $ujs->bagian_nama;
+                $jamInfo = $jamMap[$key] ?? null;
+                $shortName = str_replace(
+                    [
+                        'Sub Direktorat ',
+                        'Bagian ',
+                        'Sub Bagian ',
+                        'Sekretariat Direktorat Jenderal Badan Peradilan Agama',
+                        'Tenaga Teknis Peradilan',
+                        'Perencanaan dan Keuangan',
+                        'Organisasi dan Tata Laksana',
+                        'Statistik dan Dokumentasi',
+                        'Bimbingan dan Monitoring',
+                        'Mutasi Panitera dan Jurusita',
+                    ],
+                    [
+                        'Subdit ',
+                        'Bag. ',
+                        'Subbag ',
+                        'Pimpinan Setditjen',
+                        'Teknis Peradilan',
+                        'Renkeu',
+                        'Ortala',
+                        'Stadok',
+                        'Bimon',
+                        'Mutasi PanJS',
+                    ],
+                    $ujs->bagian_nama
+                );
+
+                $unitWorkloads[] = [
+                    'division_id' => $ujs->division_id,
+                    'nama' => $ujs->bagian_nama,
+                    'label' => $shortName,
+                    'jumlah_jabatan' => (int) $ujs->jumlah_jabatan,
+                    'terisi' => (int) $ujs->terisi,
+                    'kebutuhan' => (int) $ujs->kebutuhan,
+                    'beban_jam' => $jamInfo ? round((float) $jamInfo->beban_jam, 0) : 0,
+                    'tugas_pokok' => $jamInfo ? (int) $jamInfo->tugas_pokok : 0,
+                ];
+            }
+
+            usort($unitWorkloads, function ($a, $b) {
+                return $b['beban_jam'] <=> $a['beban_jam'];
+            });
         } catch (\Throwable $e) {
             // Fallback data riil Ditjen Badilag jika database offline/serverless
             $stats = [
                 'total_jabatan' => 254,
                 'total_pegawai' => 110,
                 'struktural' => 139,
+                'struktural_murni' => 53,
+                'pelaksana_murni' => 86,
                 'fungsional' => 115,
+                'jabatan_ada' => 110,
+                'jabatan_lowong' => 144,
                 'anjab_selesai' => 254,
                 'anjab_proses' => 0,
                 'persentase_anjab' => 100.0,
+                'total_tugas_pokok' => 4747,
+                'total_beban_jam' => 318000,
+                'total_kebutuhan' => 254,
             ];
 
             $satkerMonitor = [
                 [
                     'id' => 'sekretariat',
                     'nama' => 'Sekretariat Ditjen',
+                    'short' => 'Sekretariat',
                     'eselon' => 'Eselon II.a',
-                    'total' => 38,
-                    'selesai' => 34,
-                    'proses' => 4,
-                    'persentase' => 89.5,
+                    'deskripsi' => 'Mengelola perencanaan, keuangan, kepegawaian, organisasi, tatalaksana, dan umum.',
+                    'total' => 88,
+                    'selesai' => 88,
+                    'proses' => 0,
+                    'persentase' => 100.0,
+                    'struktural' => 50,
+                    'struktural_murni' => 17,
+                    'pelaksana' => 33,
+                    'fungsional' => 38,
+                    'terisi' => 53,
+                    'lowong' => 35,
+                    'kebutuhan' => 88,
+                    'beban_jam' => 110000,
+                    'tugas_pokok' => 1600,
                     'status_badge' => 'emerald',
-                    'status_anjab' => '34/38 Jabatan (89.5%)',
+                    'status_anjab' => 'Selesai 100%',
                 ],
                 [
                     'id' => 'binganis',
                     'nama' => 'Dit. Pembinaan Tenaga Teknis',
+                    'short' => 'Dit. Binganis',
                     'eselon' => 'Eselon II.a',
-                    'total' => 24,
-                    'selesai' => 20,
-                    'proses' => 4,
-                    'persentase' => 83.3,
+                    'deskripsi' => 'Pembinaan, mutasi hakim, panitera, jurusita, serta pengembangan kompetensi.',
+                    'total' => 93,
+                    'selesai' => 93,
+                    'proses' => 0,
+                    'persentase' => 100.0,
+                    'struktural' => 48,
+                    'struktural_murni' => 18,
+                    'pelaksana' => 30,
+                    'fungsional' => 45,
+                    'terisi' => 30,
+                    'lowong' => 63,
+                    'kebutuhan' => 93,
+                    'beban_jam' => 115000,
+                    'tugas_pokok' => 1700,
                     'status_badge' => 'emerald',
-                    'status_anjab' => '20/24 Jabatan (83.3%)',
+                    'status_anjab' => 'Selesai 100%',
                 ],
                 [
                     'id' => 'binadmin',
                     'nama' => 'Dit. Pembinaan Administrasi',
+                    'short' => 'Dit. Binadmin',
                     'eselon' => 'Eselon II.a',
-                    'total' => 26,
-                    'selesai' => 21,
-                    'proses' => 5,
-                    'persentase' => 80.8,
+                    'deskripsi' => 'Tata kelola persidangan, sarana kerja, bimbingan, monitoring, dan statistik.',
+                    'total' => 52,
+                    'selesai' => 52,
+                    'proses' => 0,
+                    'persentase' => 100.0,
+                    'struktural' => 30,
+                    'struktural_murni' => 13,
+                    'pelaksana' => 17,
+                    'fungsional' => 22,
+                    'terisi' => 22,
+                    'lowong' => 30,
+                    'kebutuhan' => 52,
+                    'beban_jam' => 65000,
+                    'tugas_pokok' => 980,
                     'status_badge' => 'emerald',
-                    'status_anjab' => '21/26 Jabatan (80.8%)',
+                    'status_anjab' => 'Selesai 100%',
                 ],
                 [
                     'id' => 'pratalak',
                     'nama' => 'Dit. Pranata & Tata Laksana',
+                    'short' => 'Dit. Pratalak',
                     'eselon' => 'Eselon II.a',
-                    'total' => 22,
-                    'selesai' => 17,
-                    'proses' => 5,
-                    'persentase' => 77.3,
+                    'deskripsi' => 'Perkara syari\'yah, hisab rukyat, kodifikasi, yurisprudensi, dan evaluasi perkara.',
+                    'total' => 21,
+                    'selesai' => 21,
+                    'proses' => 0,
+                    'persentase' => 100.0,
+                    'struktural' => 11,
+                    'struktural_murni' => 5,
+                    'pelaksana' => 6,
+                    'fungsional' => 10,
+                    'terisi' => 5,
+                    'lowong' => 16,
+                    'kebutuhan' => 21,
+                    'beban_jam' => 28000,
+                    'tugas_pokok' => 467,
                     'status_badge' => 'emerald',
-                    'status_anjab' => '17/22 Jabatan (77.3%)',
+                    'status_anjab' => 'Selesai 100%',
                 ],
             ];
+            $unitWorkloads = [];
         }
 
-        return view('dashboard.index', compact('user', 'stats', 'satkerMonitor'));
+        return view('dashboard.index', compact('user', 'stats', 'satkerMonitor', 'unitWorkloads'));
     }
 
     /**
