@@ -10,20 +10,20 @@ return [
     // Tahun acuan default pengisian uraian tugas
     'tahun_default' => 2026,
 
-    // Jam kerja efektif tahunan default sesuai SK Sekma No. 415/SEK/SK/V/2019 (240 hari x 5 jam = 1.200 jam / 72.000 menit)
-    'waktu_efektif_default' => 1200,
+    // Jam kerja efektif tahunan default sesuai seluruh berkas Excel resmi (235 hari x 5,5 jam ≈ 1.300 jam / 78.000 menit)
+    'waktu_efektif_default' => 1300,
 
-    // Standar WKE SK Sekma No. 415/SEK/SK/V/2019
+    // Standar WKE yang digunakan pada formulir ABK resmi (1.300 Jam/Tahun)
     'wke' => [
-        'hari_jam' => 5,
-        'hari_menit' => 300,
-        'minggu_jam' => 25,
-        'minggu_menit' => 1500,
-        'bulan_jam' => 100,
-        'bulan_menit' => 6000,
-        'tahun_jam' => 1200,
-        'tahun_menit' => 72000,
-        'hari_kerja_efektif_tahun' => 240,
+        'hari_jam' => 5.5,
+        'hari_menit' => 330,
+        'minggu_jam' => 27.5,
+        'minggu_menit' => 1650,
+        'bulan_jam' => 108.3,
+        'bulan_menit' => 6500,
+        'tahun_jam' => 1300,
+        'tahun_menit' => 78000,
+        'hari_kerja_efektif_tahun' => 235,
         'allowance_persen' => 30,
     ],
 

@@ -10,9 +10,9 @@
     <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
             <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold mb-2">
-                <span>Keputusan Sekretaris Mahkamah Agung RI No. 415/SEK/SK/VIII/2019</span>
+                <span>Standar Data Resmi Excel Anjab &amp; ABK</span>
                 <span>&bull;</span>
-                <span>WKE: 1.200 Jam/Tahun (72.000 Menit)</span>
+                <span>WKE: {{ number_format($wkeTahunan, 0, ',', '.') }} Jam/Tahun ({{ number_format($wkeTahunan * 60, 0, ',', '.') }} Menit)</span>
             </div>
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Analisis Beban Kerja (ABK) &bull; Form D</h2>
             <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-3xl leading-relaxed">
@@ -57,7 +57,7 @@
                     {{ $stats['total_kebutuhan'] }}
                     <span class="text-xs font-normal text-blue-600">Orang</span>
                 </h3>
-                <span class="text-[10px] text-blue-600">Beban Kerja / 1.200 Jam</span>
+                <span class="text-[10px] text-blue-600">WKE {{ number_format($wkeTahunan, 0, ',', '.') }} Jam &bull; Struktural = 1 Org</span>
             </div>
             <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
@@ -246,7 +246,7 @@
                             Beban Kerja<br><span class="text-[10px] font-normal text-slate-400">(3) [Jam]</span>
                         </th>
                         <th class="py-3.5 px-3 text-center min-w-[120px] border-r border-slate-200/80 bg-blue-50/40 text-blue-900">
-                            Kebutuhan Pegawai<br><span class="text-[10px] font-normal text-blue-700">(4) [Kol 3 / 1.200]</span>
+                            Kebutuhan Pegawai<br><span class="text-[10px] font-normal text-blue-700">(4) [Kol 3 / {{ number_format($wkeTahunan, 0, ',', '.') }}]</span>
                         </th>
                         <th class="py-3.5 px-3 text-center min-w-[110px] border-r border-slate-200/80 bg-emerald-50/40 text-emerald-900">
                             Pegawai Ada<br><span class="text-[10px] font-normal text-emerald-700">(5) [Bezetting]</span>
@@ -339,7 +339,7 @@
                                 @endif
                             </td>
 
-                            <!-- (4) Kebutuhan Pegawai (Jam / 1.200) -->
+                            <!-- (4) Kebutuhan Pegawai (Jam / WKE; Struktural = 1 Org) -->
                             <td class="py-3 px-3 text-center border-r border-slate-100 bg-blue-50/20" id="keb-col-{{ $jab->id }}">
                                 @if($bebanJam > 0)
                                     <div class="font-mono font-bold text-blue-900 text-xs">
@@ -350,6 +350,11 @@
                                             {{ $kebRounded }} Orang
                                         </span>
                                     </div>
+                                    @if($jab->kategori === 'Struktural' && round(round($kebFloat, 2), 0, PHP_ROUND_HALF_UP) > 1)
+                                        <div class="text-[9px] text-indigo-600 font-semibold mt-0.5" title="Jabatan Pimpinan Struktural hanya 1 orang sesuai struktur organisasi">
+                                            Dikunci 1 Org (Struktural)
+                                        </div>
+                                    @endif
                                 @else
                                     <span class="text-slate-300 font-mono">0 Orang</span>
                                 @endif
@@ -484,18 +489,18 @@
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
                 <p class="font-bold text-slate-800">1. Waktu Kerja Efektif (WKE)</p>
                 <p class="text-[11px] leading-relaxed">
-                    Jam kerja 37,5 jam/minggu dikurangi waktu luang 30% = <strong>5 Jam/Hari (300 Menit)</strong>.<br>
-                    Hari kerja efektif per tahun = 240 hari.<br>
-                    <strong>WKE Tahunan = 240 × 5 = 1.200 Jam = 72.000 Menit</strong>.
+                    Jam kerja efektif harian sesuai dokumen Excel = <strong>5,5 Jam/Hari (330 Menit)</strong>.<br>
+                    Hari kerja efektif per tahun = 235 hari.<br>
+                    <strong>WKE Tahunan &approx; {{ number_format($wkeTahunan, 0, ',', '.') }} Jam ({{ number_format($wkeTahunan * 60, 0, ',', '.') }} Menit)</strong>.
                 </p>
             </div>
 
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
                 <p class="font-bold text-slate-800">2. Rumus Form D Kolom 4 &amp; 7</p>
                 <p class="text-[11px] leading-relaxed">
-                    <strong>Kebutuhan Pegawai (Kol 4)</strong> = Beban Kerja Jabatan (Jam) / 1.200 Jam.<br>
+                    <strong>Kebutuhan Pegawai (Kol 4)</strong> = Beban Kerja Jabatan (Jam) / {{ number_format($wkeTahunan, 0, ',', '.') }} Jam (<em>Struktural dikunci 1 Orang</em>).<br>
                     <strong>Selisih (Kol 6)</strong> = Kolom 5 - Kolom 4.<br>
-                    <strong>EJ (Kol 7)</strong> = Beban Kerja (Jam) / (Bezetting × 1.200 Jam).
+                    <strong>EJ (Kol 7)</strong> = Beban Kerja (Jam) / (Bezetting &times; {{ number_format($wkeTahunan, 0, ',', '.') }} Jam).
                 </p>
             </div>
 
@@ -659,7 +664,7 @@
 
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-100 shrink-0 text-xs">
                 <span class="text-slate-500">
-                    Kebutuhan Dihitung dengan WKE = <strong>1.200 Jam/Tahun</strong> (SK Sekma No. 415/2019)
+                    Kebutuhan Dihitung dengan WKE = <strong>{{ number_format($wkeTahunan, 0, ',', '.') }} Jam/Tahun</strong> (Jabatan Struktural = 1 Orang)
                 </span>
                 <div class="flex items-center space-x-2">
                     <button 
@@ -828,7 +833,10 @@
             <!-- Footer Modal Input ABK -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-100 shrink-0 text-xs">
                 <span class="text-slate-500">
-                    Rumus Baku SK Sekma No. 415/2019: <strong>Kebutuhan = Total Beban (Jam) ÷ WKE (<span x-text="inputABKWke || 1200"></span> Jam)</strong>
+                    Rumus Baku ABK: <strong>Kebutuhan = Total Beban (Jam) ÷ WKE (<span x-text="inputABKWke || {{ (int)$wkeTahunan }}"></span> Jam)</strong>
+                    <template x-if="inputABKJabatan?.kategori === 'Struktural'">
+                        <span class="ml-1 text-indigo-600 font-semibold">(Dikunci 1 Orang untuk Jabatan Struktural)</span>
+                    </template>
                 </span>
                 <div class="flex items-center justify-end space-x-2">
                     <button 
@@ -990,7 +998,7 @@
             isLoadingInputABK: false,
             isSubmittingInputABK: false,
             inputABKJabatan: null,
-            inputABKWke: 1200,
+            inputABKWke: {{ (int)$wkeTahunan }},
             inputABKTasks: [],
 
             openInputABKModal(id) {
@@ -1008,7 +1016,7 @@
                 .then(data => {
                     this.isLoadingInputABK = false;
                     this.inputABKJabatan = data.jabatan;
-                    this.inputABKWke = data.waktu_efektif || 1200;
+                    this.inputABKWke = data.waktu_efektif || {{ (int)$wkeTahunan }};
                     this.inputABKTasks = (data.tasks || []).map(t => ({
                         id: t.id,
                         uraian: t.uraian,
@@ -1051,7 +1059,7 @@
 
             calculateRowKeb(task) {
                 const b = this.calculateRowBeban(task);
-                const wke = parseFloat(this.inputABKWke) || 1200;
+                const wke = parseFloat(this.inputABKWke) || {{ (int)$wkeTahunan }};
                 return wke > 0 ? (b / wke) : 0;
             },
 
@@ -1071,7 +1079,7 @@
 
             calculateTotalKeb() {
                 const totalBeban = this.calculateTotalBeban();
-                const wke = parseFloat(this.inputABKWke) || 1200;
+                const wke = parseFloat(this.inputABKWke) || {{ (int)$wkeTahunan }};
                 return wke > 0 ? (totalBeban / wke) : 0;
             },
 
@@ -1080,6 +1088,9 @@
             },
 
             calculateTotalKebBulat() {
+                if (this.inputABKJabatan?.kategori === 'Struktural') {
+                    return this.calculateTotalBeban() > 0 ? 1 : 0;
+                }
                 return Math.round(this.calculateTotalKeb());
             },
 

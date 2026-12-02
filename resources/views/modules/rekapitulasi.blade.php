@@ -143,7 +143,7 @@
         </form>
 
         <div class="text-xs text-slate-500 font-medium">
-            Standar Penghitungan: <strong>1.200 Jam Kerja Efektif / Tahun</strong>
+            Standar Penghitungan: <strong>{{ number_format($wkeTahunan, 0, ',', '.') }} Jam Kerja Efektif / Tahun</strong>
         </div>
     </div>
 
@@ -174,7 +174,7 @@
                             Beban Kerja<br><span class="text-[10px] font-normal text-slate-400">(3) [Jam/Tahun]</span>
                         </th>
                         <th class="py-3 px-3 text-center w-32 border-r border-slate-200/80 bg-blue-50/50 text-blue-900">
-                            Kebutuhan Peg<br><span class="text-[10px] font-normal text-blue-700">(4) [Kol 3 / 1.200]</span>
+                            Kebutuhan Peg<br><span class="text-[10px] font-normal text-blue-700">(4) [Kol 3 / {{ number_format($wkeTahunan, 0, ',', '.') }}]</span>
                         </th>
                         <th class="py-3 px-3 text-center w-32 border-r border-slate-200/80 bg-emerald-50/50 text-emerald-900">
                             Pegawai Ada<br><span class="text-[10px] font-normal text-emerald-700">(5) [Bezetting]</span>
@@ -410,7 +410,7 @@
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
                 <p class="font-bold text-slate-800">1. Efektivitas &amp; Efisiensi Unit (EU)</p>
                 <p class="text-[11px] leading-relaxed">
-                    Rumus: <strong>EU = Beban Kerja Unit (Jam) / (Jumlah Pegawai Unit × 1.200 Jam)</strong>.<br>
+                    Rumus: <strong>EU = Beban Kerja Unit (Jam) / (Jumlah Pegawai Unit &times; {{ number_format($wkeTahunan, 0, ',', '.') }} Jam)</strong>.<br>
                     Mengukur rasio pemanfaatan jam kerja efektif seluruh pegawai dalam unit kerja yang bersangkutan.
                 </p>
             </div>

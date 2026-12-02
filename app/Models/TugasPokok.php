@@ -56,12 +56,12 @@ class TugasPokok extends Model
 
     /**
      * Hitung kebutuhan pegawai untuk 1 baris tugas pokok.
-     * Rumus: (jumlah_hasil * waktu_jam) / waktu_efektif (SK Sekma No. 415/SEK/SK/V/2019: 1.200 Jam).
+     * Rumus: (jumlah_hasil * waktu_jam) / waktu_efektif (1.300 Jam).
      * Jika waktu_efektif <= 0, kembalikan 0.0 (tidak membagi nol).
      */
     public function getKebutuhanAttribute(): float
     {
-        $waktuEfektif = (float)($this->uraianTugas?->waktu_efektif ?? config('uraian_tugas.waktu_efektif_default', 1200));
+        $waktuEfektif = (float)($this->uraianTugas?->waktu_efektif ?? config('uraian_tugas.waktu_efektif_default', 1300));
         if ($waktuEfektif <= 0) {
             return 0.0;
         }

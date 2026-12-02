@@ -129,14 +129,14 @@ class UraianTugas extends Model
     }
 
     /**
-     * Accessor total kebutuhan pegawai (SK Sekma No. 415/SEK/SK/V/2019 Form D Kolom 4).
-     * Rumus: Total Beban Kerja (Jam) / WKE per tahun (1.200 Jam).
+     * Accessor total kebutuhan pegawai (Form D Kolom 4).
+     * Rumus: Total Beban Kerja (Jam) / WKE per tahun (1.300 Jam).
      */
     public function getTotalKebutuhanAttribute(): float
     {
-        $waktuEfektif = (float)($this->waktu_efektif ?: config('uraian_tugas.waktu_efektif_default', 1200));
+        $waktuEfektif = (float)($this->waktu_efektif ?: config('uraian_tugas.waktu_efektif_default', 1300));
         if ($waktuEfektif <= 0) {
-            $waktuEfektif = 1200.0;
+            $waktuEfektif = 1300.0;
         }
 
         return $this->total_beban_kerja_jam / $waktuEfektif;
@@ -152,11 +152,14 @@ class UraianTugas extends Model
 
     /**
      * Accessor jumlah pegawai (dihitung dari total kebutuhan yang sudah dibulatkan 2 desimal).
-     * Menggunakan round($totalRounded2, 0, PHP_ROUND_HALF_UP).
-     * Contoh: 1,495 menjadi 1,50 lalu dibulatkan menjadi 2 Orang.
+     * Jabatan Struktural (Pimpinan) dikunci tepat 1 orang sesuai struktur organisasi.
      */
     public function getJumlahPegawaiAttribute(): int
     {
+        if ($this->jabatan && $this->jabatan->kategori === 'Struktural') {
+            return $this->total_beban_kerja_jam > 0 ? 1 : 0;
+        }
+
         $totalRounded2 = round($this->total_kebutuhan, 2);
         return (int)round($totalRounded2, 0, PHP_ROUND_HALF_UP);
     }

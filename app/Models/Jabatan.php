@@ -256,20 +256,39 @@ class Jabatan extends Model
     }
 
     /**
+     * Waktu Kerja Efektif (WKE) tahunan jabatan dalam satuan jam.
+     */
+    public function getEffectiveWkeAttribute(): float
+    {
+        $ut = $this->relationLoaded('uraianTugas') ? $this->uraianTugas : null;
+        if ($ut && (float)$ut->waktu_efektif > 0) {
+            return (float)$ut->waktu_efektif;
+        }
+
+        $wke = (float)config('uraian_tugas.waktu_efektif_default', 1300);
+        return $wke > 0 ? $wke : 1300.0;
+    }
+
+    /**
      * Form D Kolom 4: Kebutuhan Pegawai Murni (Desimal).
-     * Rumus: Beban Kerja (Jam) / 1.200 Jam.
+     * Rumus: Beban Kerja (Jam) / WKE Tahunan (1.300 Jam).
      */
     public function getKebutuhanFloatAttribute(): float
     {
-        $wke = (float)config('uraian_tugas.waktu_efektif_default', 1200);
+        $wke = $this->effective_wke;
         return $wke > 0 ? ($this->beban_kerja_jam / $wke) : 0.0;
     }
 
     /**
      * Form D Kolom 4: Kebutuhan Pegawai Dibulatkan (Integer).
+     * Jabatan Struktural (Pimpinan) dikunci tepat 1 orang sesuai struktur organisasi.
      */
     public function getKebutuhanPegawaiAttribute(): int
     {
+        if ($this->kategori === 'Struktural') {
+            return $this->beban_kerja_jam > 0 ? 1 : 0;
+        }
+
         $floatVal = round($this->kebutuhan_float, 2);
         return (int)round($floatVal, 0, PHP_ROUND_HALF_UP);
     }
@@ -293,7 +312,7 @@ class Jabatan extends Model
 
     /**
      * Form D Kolom 7: Efektivitas dan Efisiensi Jabatan (EJ).
-     * Rumus: Beban Kerja Jabatan / (Bezetting * 1.200 Jam).
+     * Rumus: Beban Kerja Jabatan / (Bezetting * WKE Tahunan).
      */
     public function getEjAttribute(): ?float
     {
@@ -302,7 +321,7 @@ class Jabatan extends Model
             return null;
         }
 
-        $wke = (float)config('uraian_tugas.waktu_efektif_default', 1200);
+        $wke = $this->effective_wke;
         return round($this->beban_kerja_jam / ($bezetting * $wke), 2);
     }
 

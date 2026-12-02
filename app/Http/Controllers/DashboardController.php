@@ -343,7 +343,7 @@ class DashboardController extends Controller
      */
     public function abk(Request $request)
     {
-        $wkeTahunan = (float)config('uraian_tugas.waktu_efektif_default', 1200);
+        $wkeTahunan = (float)config('uraian_tugas.waktu_efektif_default', 1300);
 
         // Satker unit mapping for dynamic dropdowns
         $unitsSekretariat = [
@@ -615,7 +615,7 @@ class DashboardController extends Controller
         ]);
 
         $tahunDefault = (int)config('uraian_tugas.tahun_default', 2026);
-        $wke = (float)($request->input('waktu_efektif') ?: config('uraian_tugas.waktu_efektif_default', 1200));
+        $wke = (float)($request->input('waktu_efektif') ?: config('uraian_tugas.waktu_efektif_default', 1300));
 
         $uraianTugas = $jabatan->uraianTugas()->firstOrCreate(
             ['tahun' => $tahunDefault],
@@ -680,8 +680,8 @@ class DashboardController extends Controller
     {
         $jabatan->load(['uraianTugas.tugasPokok', 'unit']);
         $ut = $jabatan->uraianTugas;
-        $wke = (float)($ut && $ut->waktu_efektif ? $ut->waktu_efektif : config('uraian_tugas.waktu_efektif_default', 1200));
-        if ($wke <= 0) $wke = 1200.0;
+        $wke = (float)($ut && $ut->waktu_efektif ? $ut->waktu_efektif : config('uraian_tugas.waktu_efektif_default', 1300));
+        if ($wke <= 0) $wke = 1300.0;
 
         $tasks = $ut ? $ut->tugasPokok : collect();
         $tasksData = $tasks->map(function ($t, $idx) use ($wke) {
@@ -1427,7 +1427,7 @@ class DashboardController extends Controller
      */
     public function rekapitulasi(Request $request)
     {
-        $wkeTahunan = (float)config('uraian_tugas.waktu_efektif_default', 1200);
+        $wkeTahunan = (float)config('uraian_tugas.waktu_efektif_default', 1300);
 
         // Ambil struktur Divisi & Bagian/Subdirektorat
         $divisions = Unit::where('tipe', 'divisi')
@@ -1682,7 +1682,7 @@ class DashboardController extends Controller
         $s = str_replace(['pelaksana/terampil', 'pelaksana terampil'], 'terampil', $s);
         $s = str_replace(['operator penata layanan operasional'], 'penata layanan operasional', $s);
         $s = str_replace(['klerek pengolah data dan informasi'], 'pengolah data dan informasi', $s);
-        $s = str_replace(['subbagian', 'subdirektorat', 'syar iyah', 'juru sita', 'pengawas keuangan negara', 'sdm aparatur'], ['sub bagian', 'sub direktorat', 'syariah', 'jurusita', '', 'sdm'], $s);
+        $s = str_replace(['subbagian', 'subdirektorat', 'tatalaksana', 'syar iyah', 'juru sita', 'pengawas keuangan negara', 'sdm aparatur'], ['sub bagian', 'sub direktorat', 'tata laksana', 'syariah', 'jurusita', '', 'sdm'], $s);
         return preg_replace('/\s+/', ' ', trim($s));
     }
 
