@@ -29,7 +29,7 @@ class AuthServiceProvider extends ServiceProvider
                 protected function getFallbackAdminUser($identifier = 1)
                 {
                     $user = new ($this->model)([
-                        'name' => 'Administrator SI ANJAB',
+                        'name' => 'Administrator SIAA Badilag',
                         'nip' => '198001012005011001',
                         'satuan_kerja' => 'Direktorat Jenderal Badan Peradilan Agama',
                         'jabatan' => 'Administrator Sistem',

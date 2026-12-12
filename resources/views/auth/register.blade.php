@@ -22,7 +22,7 @@
                 </div>
 
                 <h1 class="text-2xl font-extrabold tracking-tight text-white mb-1">
-                    SI ANJAB &amp; ABK
+                    SIAA Badilag
                 </h1>
                 <p class="text-sm font-semibold text-emerald-200 mb-6">
                     Registrasi Pengguna Satuan Kerja

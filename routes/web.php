@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Web Routes - SI ANJAB & ABK Ditjen Badilag MA-RI
+| Web Routes - SIAA Badilag Ditjen Badilag MA-RI
 |--------------------------------------------------------------------------
 | Sesuai ketentuan:
 | 1. Sistem hanya memiliki 1 role (pengguna umum). Tidak ada pembatasan menu.

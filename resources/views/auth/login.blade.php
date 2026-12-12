@@ -36,7 +36,7 @@
 
                 <!-- Judul & Nama Sistem -->
                 <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-2">
-                    SI ANJAB &amp; ABK
+                    SIAA Badilag
                 </h1>
                 <p class="text-emerald-200 font-semibold text-base sm:text-lg mb-3 leading-snug">
                     Sistem Informasi Analisis Jabatan dan Analisis Beban Kerja

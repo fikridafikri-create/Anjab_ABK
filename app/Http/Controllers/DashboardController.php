@@ -14,7 +14,7 @@ use App\Models\Pegawai;
 class DashboardController extends Controller
 {
     /**
-     * Tampilkan halaman Dashboard SI ANJAB & ABK.
+     * Tampilkan halaman Dashboard SIAA Badilag.
      */
     public function index(Request $request)
     {

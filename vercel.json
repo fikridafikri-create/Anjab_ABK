@@ -34,6 +34,7 @@
     }
   ],
   "env": {
+    "APP_NAME": "SIAA Badilag",
     "APP_ENV": "production",
     "APP_DEBUG": "true",
     "APP_KEY": "base64:7dZfgsCKDqXHY2XwB4tTtiGN/nfwPpFVaOPIG9s4Gko=",

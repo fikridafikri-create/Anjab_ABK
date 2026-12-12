@@ -37,7 +37,7 @@
                 Selamat Datang, {{ $user->name }}
             </h2>
             <p class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed mb-5">
-                Sistem Informasi Analisis Jabatan (Anjab) dan Analisis Beban Kerja (ABK) Ditjen Badilag Mahkamah Agung RI. Berfungsi mengelola formasi jabatan, perhitungan jam kerja efektif, dan visualisasi bagan struktur organisasi sesuai pedoman SK Sekma No. 415/SEK/SK/VIII/2019.
+                SIAA Badilag (Sistem Informasi Analisis Jabatan dan Analisis Beban Kerja) Ditjen Badilag Mahkamah Agung RI. Berfungsi mengelola formasi jabatan, perhitungan jam kerja efektif, dan visualisasi bagan struktur organisasi sesuai pedoman SK Sekma No. 415/SEK/SK/VIII/2019.
             </p>
 
             <div class="flex flex-wrap gap-2.5">

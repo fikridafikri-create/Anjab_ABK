@@ -3,7 +3,7 @@
 return [
     /*
     |--------------------------------------------------------------------------
-    | Konfigurasi Modul Uraian Tugas (SI ANJAB & ABK Ditjen Badilag MA-RI)
+    | Konfigurasi Modul Uraian Tugas (SIAA Badilag - Ditjen Badilag MA-RI)
     |--------------------------------------------------------------------------
     */
 

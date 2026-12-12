@@ -14,7 +14,7 @@ class DatabaseSeeder extends Seeder
     {
         $users = [
             [
-                'name' => 'Administrator SI ANJAB',
+                'name' => 'Administrator SIAA Badilag',
                 'nip' => '198001012005011001',
                 'satuan_kerja' => 'Direktorat Jenderal Badan Peradilan Agama',
                 'jabatan' => 'Administrator Sistem',

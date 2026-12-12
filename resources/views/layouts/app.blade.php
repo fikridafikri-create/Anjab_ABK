@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>@yield('title', 'Home') - SI ANJAB & ABK | Ditjen Badilag Mahkamah Agung RI</title>
+    <title>@yield('title', 'Home') - SIAA Badilag | Ditjen Badilag Mahkamah Agung RI</title>
     
     <!-- Favicon resmi Mahkamah Agung RI (logo_ma.png) -->
     <link rel="icon" type="image/png" href="{{ asset('images/logo_ma.png') }}">
@@ -94,7 +94,7 @@
                                  style="aspect-ratio: 691 / 880;">
                         </div>
                         <div class="min-w-0 flex-1">
-                            <h2 class="text-base font-extrabold text-white tracking-tight break-words">SI ANJAB &amp; ABK</h2>
+                            <h2 class="text-base font-extrabold text-white tracking-tight break-words">SIAA Badilag</h2>
                             <p class="text-[11px] font-semibold text-emerald-300 uppercase tracking-wider break-words">Ditjen Badilag MA-RI</p>
                         </div>
                     </div>

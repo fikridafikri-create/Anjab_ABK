@@ -46,7 +46,7 @@ class AuthController extends Controller
                 User::updateOrCreate(
                     ['email' => 'admin@badilag.net'],
                     [
-                        'name' => 'Administrator SI ANJAB',
+                        'name' => 'Administrator SIAA Badilag',
                         'nip' => '198001012005011001',
                         'satuan_kerja' => 'Direktorat Jenderal Badan Peradilan Agama',
                         'jabatan' => 'Administrator Sistem',
@@ -64,7 +64,7 @@ class AuthController extends Controller
                 $request->session()->regenerate();
 
                 return redirect()->intended(route('dashboard'))
-                    ->with('success', 'Selamat datang di SI ANJAB & ABK, ' . Auth::user()->name . '!');
+                    ->with('success', 'Selamat datang di SIAA Badilag, ' . Auth::user()->name . '!');
             }
 
             // Jika login menggunakan NIP atau nama alias admin
@@ -73,7 +73,7 @@ class AuthController extends Controller
                 if (!empty($cleanedNip) && $cleanedNip !== $loginInput && Auth::attempt(['nip' => $cleanedNip, 'password' => $password], $remember)) {
                     $request->session()->regenerate();
                     return redirect()->intended(route('dashboard'))
-                        ->with('success', 'Selamat datang di SI ANJAB & ABK, ' . Auth::user()->name . '!');
+                        ->with('success', 'Selamat datang di SIAA Badilag, ' . Auth::user()->name . '!');
                 }
             }
         } catch (\Throwable $e) {
@@ -81,7 +81,7 @@ class AuthController extends Controller
             if ($isAdminLogin) {
                 $adminUser = new User([
                     'id' => 1,
-                    'name' => 'Administrator SI ANJAB',
+                    'name' => 'Administrator SIAA Badilag',
                     'nip' => '198001012005011001',
                     'satuan_kerja' => 'Direktorat Jenderal Badan Peradilan Agama',
                     'jabatan' => 'Administrator Sistem',
@@ -95,7 +95,7 @@ class AuthController extends Controller
                 $request->session()->regenerate();
 
                 return redirect()->intended(route('dashboard'))
-                    ->with('success', 'Selamat datang di SI ANJAB & ABK, Administrator Sistem!');
+                    ->with('success', 'Selamat datang di SIAA Badilag, Administrator Sistem!');
             }
         }
 
@@ -157,7 +157,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         return redirect()->route('dashboard')
-            ->with('success', 'Akun berhasil didaftarkan! Selamat datang di SI ANJAB & ABK Badilag, ' . $user->name);
+            ->with('success', 'Akun berhasil didaftarkan! Selamat datang di SIAA Badilag Badilag, ' . $user->name);
     }
 
     /**
@@ -203,7 +203,7 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('login')
-            ->with('info', 'Anda telah berhasil keluar dari sistem SI ANJAB & ABK.');
+            ->with('info', 'Anda telah berhasil keluar dari sistem SIAA Badilag.');
     }
 
     /**

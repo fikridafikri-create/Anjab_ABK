@@ -14,7 +14,7 @@
                      style="aspect-ratio: 691 / 880;">
             </div>
             <h1 class="text-xl sm:text-2xl font-bold text-slate-900">Pemulihan Kata Sandi</h1>
-            <p class="text-xs text-slate-500 mt-1">SI ANJAB &amp; ABK Ditjen Badilag Mahkamah Agung RI</p>
+            <p class="text-xs text-slate-500 mt-1">SIAA Badilag — Ditjen Badilag Mahkamah Agung RI</p>
         </div>
 
         @if (session('status'))
