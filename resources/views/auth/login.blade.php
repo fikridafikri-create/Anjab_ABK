@@ -79,36 +79,6 @@
                     </p>
                 </div>
 
-                <!-- KOTAK FITUR OTOMATIS LOGIN ADMIN -->
-                <div class="mb-6 p-4 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 border-2 border-emerald-300/80 shadow-sm">
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="flex items-center space-x-2">
-                            <span class="flex h-2.5 w-2.5 relative">
-                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-                            </span>
-                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-900">
-                                Otomatis Login Administrator
-                            </span>
-                        </div>
-                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-200/80 text-emerald-800">
-                            Ditjen Badilag
-                        </span>
-                    </div>
-
-                    <!-- Tombol Otomatis Masuk (1 Klik Langsung Submit) -->
-                    <button 
-                        type="button" 
-                        id="quickLoginBtn" 
-                        onclick="handleQuickLogin()"
-                        class="w-full flex items-center justify-center py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 shadow-sm hover:shadow transition duration-150 group cursor-pointer">
-                        <svg class="w-4 h-4 mr-2 text-emerald-200 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                        </svg>
-                        <span>Masuk Cepat Admin (1-Klik)</span>
-                    </button>
-                </div>
-
                 <!-- Notifikasi Flash -->
                 @if (session('success'))
                     <div class="mb-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-start space-x-3">
@@ -269,51 +239,6 @@
 
 @push('scripts')
 <script>
-    // Fungsi Isi Otomatis Kredensial Admin
-    function fillAdminCredentials() {
-        const loginInput = document.getElementById('login');
-        const passwordInput = document.getElementById('password');
-        if (loginInput) {
-            loginInput.value = 'admin@badilag.net';
-            loginInput.focus();
-        }
-        if (passwordInput) {
-            passwordInput.value = 'admin123';
-        }
-    }
-
-    // Fungsi Masuk Cepat sebagai Admin (Otomatis Isi dan Langsung Submit)
-    function handleQuickLogin() {
-        fillAdminCredentials();
-        const loginForm = document.getElementById('loginForm');
-        const submitBtn = document.getElementById('submitBtn');
-        const btnSpinner = document.getElementById('btnSpinner');
-        const btnText = document.getElementById('btnText');
-        const quickLoginBtn = document.getElementById('quickLoginBtn');
-
-        if (quickLoginBtn) {
-            quickLoginBtn.disabled = true;
-            quickLoginBtn.classList.add('opacity-75', 'cursor-not-allowed');
-            quickLoginBtn.innerHTML = '<svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><span>Masuk Admin...</span>';
-        }
-
-        if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.classList.add('opacity-80', 'cursor-not-allowed');
-        }
-        if (btnSpinner) btnSpinner.classList.remove('hidden');
-        if (btnText) btnText.innerHTML = '<span>Memverifikasi Admin...</span>';
-
-        if (loginForm) {
-            setTimeout(function() {
-                loginForm.submit();
-            }, 150);
-        }
-    }
-
-    window.fillAdminCredentials = fillAdminCredentials;
-    window.handleQuickLogin = handleQuickLogin;
-
     document.addEventListener('DOMContentLoaded', function () {
         const togglePasswordBtn = document.getElementById('togglePasswordBtn');
         const passwordInput = document.getElementById('password');
@@ -323,7 +248,6 @@
         const submitBtn = document.getElementById('submitBtn');
         const btnSpinner = document.getElementById('btnSpinner');
         const btnText = document.getElementById('btnText');
-        const loginInput = document.getElementById('login');
 
         // Fitur Tampil / Sembunyikan Kata Sandi
         if (togglePasswordBtn && passwordInput) {
